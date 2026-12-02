@@ -4,7 +4,7 @@
 
 | Group | Current version authority | Tag prefix | Scope |
 | --- | --- | --- | --- |
-| `oriha` | Cargo workspace and Expo package, both 0.1.0 | `v` | All 15 Rust members and the Expo npm package/lockfile |
+| `oriha` | Cargo workspace and Expo package | `v` | All rendering Rust members and the Expo npm package/lockfile |
 | `font-registry` | Private registry package, 0.1.0 | `font-registry-v` | Independent registry deployment |
 | `expo-preview` | Private demo package, 0.1.0 | `expo-preview-v` | Independent example app |
 
