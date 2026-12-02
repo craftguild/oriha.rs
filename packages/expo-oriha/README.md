@@ -1,4 +1,4 @@
-# oriha.rs for Expo
+# oriha.rs meets Expo
 
 `@craftguild/expo-oriha` embeds the Oriha Rust Markdown engine in Expo
 applications. It provides a measured preview WebView, typed renderer settings,
