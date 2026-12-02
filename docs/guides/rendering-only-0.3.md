@@ -1,8 +1,7 @@
 # Rendering-only 0.3.0 migration
 
-The next Oriha 0.3.0 release deliberately breaks the previous rendering-policy API.
-This guide describes the implemented source contract; it does not mean that 0.3.0 has been published.
-Workspace version metadata stays at the previous version until the release engine prepares the actual release.
+Oriha 0.3.0 deliberately breaks the previous rendering-policy API.
+This guide describes the 0.3.0 rendering contract and the changes required in embedding applications.
 
 ## Ownership
 
@@ -62,7 +61,7 @@ Local images must be read by the app and embedded as data URIs for portable PDF 
 Discard old prepared records and re-prepare from Markdown; old policy fields and previous prepared versions are rejected.
 Regenerate TypeScript, Swift and Kotlin bindings from the same source and pair them with that source's native binaries.
 Rebuild and redistribute the native application; an Expo JavaScript-only OTA cannot replace the native module.
-Select the released 0.3.0 package and matching native artifacts once available, then repeat app type checks and native integration checks.
+Select the 0.3.0 package and matching native artifacts, then repeat app type checks and native integration checks.
 
 Ordinary Markdown syntax, source mapping and supported rendering subsets keep their existing contracts.
 Published release notes describe their original versions and are retained as history.

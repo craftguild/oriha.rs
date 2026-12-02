@@ -2,7 +2,8 @@
 
 `@craftguild/expo-oriha` embeds the Oriha Rust Markdown engine in Expo applications. It provides a measured preview WebView, typed renderer settings, PDF export and optional local font installation.
 
-The upcoming 0.3.0 contract removes subscription policy, automatic application branding and telemetry delivery. It is a breaking source update; see the [migration guide](https://github.com/craftguild/oriha.rs/blob/main/docs/guides/rendering-only-0.3.md) before upgrading. Publication is separate from this source preparation.
+The 0.3.0 contract removes subscription policy, automatic application branding and telemetry delivery.
+It is a breaking update; see the [migration guide](https://github.com/craftguild/oriha.rs/blob/main/docs/guides/rendering-only-0.3.md) before upgrading.
 
 ## Quick start
 
