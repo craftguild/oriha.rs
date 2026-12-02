@@ -3,8 +3,8 @@ mod presentation;
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use oriha_core::{
-    default_watermark_options, render, render_json, AppearanceOptions, ColorScheme, FeatureFlags,
-    FontFamilySpec, PrintOptions, RenderInput, RenderMode, RenderOptions, TableBorderStyle,
+    render, render_json, AppearanceOptions, ColorScheme, FeatureFlags, FontFamilySpec,
+    PrintOptions, RenderInput, RenderMode, RenderOptions, TableBorderStyle, WatermarkOptions,
 };
 use std::{fs, io::Read, process};
 
@@ -149,9 +149,6 @@ struct RenderCommand {
     /// Set @page margin when print CSS is enabled.
     #[arg(long)]
     margin: Option<String>,
-    /// Render a default watermark.
-    #[arg(long)]
-    watermark: bool,
     /// Render watermark text.
     #[arg(long)]
     watermark_text: Option<String>,
@@ -207,12 +204,11 @@ impl RenderCommand {
     }
 
     fn render_options(&self) -> RenderOptions {
-        let watermark = if self.watermark
-            || self.watermark_text.is_some()
+        let watermark = if self.watermark_text.is_some()
             || self.watermark_image.is_some()
             || self.watermark_opacity.is_some()
         {
-            let mut watermark = default_watermark_options();
+            let mut watermark = WatermarkOptions::default();
             if let Some(text) = self.watermark_text.clone() {
                 watermark.text = text;
             }

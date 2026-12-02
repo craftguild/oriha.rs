@@ -1,5 +1,6 @@
 ---
 source: crates/core/tests/json_contract.rs
+assertion_line: 283
 expression: output
 ---
 {
@@ -60,8 +61,7 @@ expression: output
         }
       ],
       "issuesByKind": [],
-      "lockedFeaturesByKind": [],
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "totalBlocks": 3,
       "unsupportedByKind": []
     }

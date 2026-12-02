@@ -1,10 +1,9 @@
 // Typed settings controls, available options and resolved settings.
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct BridgeSettingsInput {
     pub locale: Option<String>,
-    pub plan: Plan,
     pub rendering_options: RenderingOptions,
     pub mode: RenderMode,
     pub viewport: Option<Viewport>,
@@ -15,7 +14,6 @@ impl Default for BridgeSettingsInput {
         let input = RenderInput::default();
         Self {
             locale: input.locale,
-            plan: input.plan,
             rendering_options: input.rendering_options,
             mode: input.render_mode,
             viewport: input.viewport,
@@ -38,7 +36,6 @@ pub struct BridgeResolvedSettings {
 #[serde(rename_all = "camelCase")]
 pub struct BridgeEffectiveSettingsInput {
     pub locale: String,
-    pub plan: Plan,
     pub rendering_options: RenderingOptions,
     pub mode: RenderMode,
     pub viewport: Option<Viewport>,
@@ -48,7 +45,6 @@ impl BridgeEffectiveSettingsInput {
     pub(crate) fn from_input(input: RenderInput, locale: I18nLocale) -> Self {
         Self {
             locale: locale.code().to_string(),
-            plan: input.plan,
             rendering_options: input.rendering_options,
             mode: input.render_mode,
             viewport: input.viewport,
@@ -59,7 +55,6 @@ impl BridgeEffectiveSettingsInput {
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
 #[serde(rename_all = "camelCase")]
 pub struct BridgeSettingsControls {
-    pub plan: BridgeControlAvailability,
     pub color_scheme: BridgeControlAvailability,
     pub syntax_theme: BridgeControlAvailability,
     pub heading_font: BridgeControlAvailability,
@@ -78,7 +73,6 @@ pub struct BridgeControlAvailability {
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
 #[serde(rename_all = "camelCase")]
 pub struct BridgeAvailableOptions {
-    pub plan: Vec<BridgeOption>,
     pub color_scheme: Vec<BridgeOption>,
     pub syntax_theme: Vec<BridgeOption>,
     pub heading_font: Vec<BridgeFontOption>,
@@ -130,10 +124,6 @@ pub enum BridgeFeature {
     PdfExport,
     #[serde(rename = "callouts")]
     Callouts,
-    #[serde(rename = "removePdfWatermark")]
-    RemovePdfWatermark,
-    #[serde(rename = "prioritySupport")]
-    PrioritySupport,
     #[serde(rename = "plantuml")]
     Plantuml,
     #[serde(rename = "mermaid")]

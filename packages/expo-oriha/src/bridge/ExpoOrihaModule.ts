@@ -25,18 +25,6 @@ export type ExpoOrihaNativeModule = {
     preparedJson: string,
     measureResultsJson: string,
   ): Promise<string>;
-  usageAnalyticsOutboxStartEnqueue(
-    inputJson: string,
-    nowMs: number,
-  ): Promise<string>;
-  usageAnalyticsOutboxStartDrain(
-    inputJson: string,
-    nowMs: number,
-  ): Promise<string>;
-  usageAnalyticsOutboxStartDeliveryStateChange(
-    inputJson: string,
-  ): Promise<string>;
-  usageAnalyticsOutboxResume(inputJson: string, nowMs: number): Promise<string>;
 };
 
 export default requireNativeModule<ExpoOrihaNativeModule>(

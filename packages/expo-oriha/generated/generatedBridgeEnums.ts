@@ -59,26 +59,11 @@ export enum BridgeFeature {
   RawHtml = "rawHtml",
   PdfExport = "pdfExport",
   Callouts = "callouts",
-  RemovePdfWatermark = "removePdfWatermark",
-  PrioritySupport = "prioritySupport",
   Plantuml = "plantuml",
   Mermaid = "mermaid",
   Math = "math",
   SyntaxThemeCustomization = "syntaxThemeCustomization",
   FontCustomization = "fontCustomization",
-}
-
-export enum UsageAnalyticsOutboxCommandKind {
-  LoadEnvelopes = "loadEnvelopes",
-  WriteEnvelope = "writeEnvelope",
-  DeleteEnvelope = "deleteEnvelope",
-  PurgeEnvelopes = "purgeEnvelopes",
-  SendHttp = "sendHttp",
-}
-
-export enum Plan {
-  Free = "free",
-  Premium = "premium",
 }
 
 export enum ColorScheme {

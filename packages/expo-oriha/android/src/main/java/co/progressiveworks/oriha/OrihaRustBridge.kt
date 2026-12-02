@@ -9,10 +9,6 @@ import uniffi.oriha_native_bridge.renderPreparedHtmlExportJson as bridgeRenderPr
 import uniffi.oriha_native_bridge.renderPreparedMarkdownJson as bridgeRenderPreparedMarkdownJson
 import uniffi.oriha_native_bridge.renderPreparedMarkdownPatchJson as bridgeRenderPreparedMarkdownPatchJson
 import uniffi.oriha_native_bridge.resolveRenderSettingsJson as bridgeResolveRenderSettingsJson
-import uniffi.oriha_native_bridge.usageAnalyticsOutboxResumeJson as bridgeUsageAnalyticsOutboxResumeJson
-import uniffi.oriha_native_bridge.usageAnalyticsOutboxStartDeliveryStateChangeJson as bridgeUsageAnalyticsOutboxStartDeliveryStateChangeJson
-import uniffi.oriha_native_bridge.usageAnalyticsOutboxStartDrainJson as bridgeUsageAnalyticsOutboxStartDrainJson
-import uniffi.oriha_native_bridge.usageAnalyticsOutboxStartEnqueueJson as bridgeUsageAnalyticsOutboxStartEnqueueJson
 
 object OrihaRustBridge {
   private val nativeLoaderConfigured = AtomicBoolean(false)
@@ -56,18 +52,4 @@ object OrihaRustBridge {
   fun renderPreparedHtmlExportJson(preparedJson: String, measureResultsJson: String): String =
     bridgeRenderPreparedHtmlExportJson(preparedJson, measureResultsJson)
 
-  fun usageAnalyticsOutboxStartEnqueueJson(inputJson: String, nowMs: Double): String =
-    bridgeUsageAnalyticsOutboxStartEnqueueJson(inputJson, nowMs.toAnalyticsMillis())
-
-  fun usageAnalyticsOutboxStartDrainJson(inputJson: String, nowMs: Double): String =
-    bridgeUsageAnalyticsOutboxStartDrainJson(inputJson, nowMs.toAnalyticsMillis())
-
-  fun usageAnalyticsOutboxStartDeliveryStateChangeJson(inputJson: String): String =
-    bridgeUsageAnalyticsOutboxStartDeliveryStateChangeJson(inputJson)
-
-  fun usageAnalyticsOutboxResumeJson(inputJson: String, nowMs: Double): String =
-    bridgeUsageAnalyticsOutboxResumeJson(inputJson, nowMs.toAnalyticsMillis())
-
-  private fun Double.toAnalyticsMillis(): ULong =
-    if (isFinite() && this > 0.0) toULong() else 0UL
 }

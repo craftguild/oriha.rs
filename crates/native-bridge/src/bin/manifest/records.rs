@@ -1,7 +1,5 @@
 //! Ordered bridge record manifest assembled from contract families.
 use super::*;
-#[path = "records/analytics.rs"]
-mod analytics;
 #[path = "records/diagnostics.rs"]
 mod diagnostics;
 #[path = "records/measurements.rs"]
@@ -17,7 +15,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
     [
         settings::records(),
         rendering::records(),
-        analytics::records(),
         diagnostics::records(),
         measurements::records(),
         prepared::records(),

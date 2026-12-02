@@ -15,7 +15,6 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 [dependencies]
 oriha-core.workspace = true
 oriha-i18n.workspace = true
-oriha-stats-client.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 uniffi.workspace = true

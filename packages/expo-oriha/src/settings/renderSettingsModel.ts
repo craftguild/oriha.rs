@@ -5,7 +5,6 @@ import {
   CodeFont,
   ColorScheme,
   HeadingFont,
-  Plan,
   RenderMode,
   SyntaxTheme,
   TableBorderStyle,
@@ -43,7 +42,6 @@ export type OrihaRenderSettingsFontKind = Extract<
 >;
 
 export type OrihaRenderSettingsDraft = {
-  plan: Plan;
   colorScheme: ColorScheme;
   syntaxTheme: SyntaxTheme;
   headingFont: OrihaHeadingFontSelection;
@@ -67,7 +65,6 @@ export type OrihaRenderSettingsControlState = {
 };
 
 export type OrihaRenderSettingsControls = {
-  plan: OrihaRenderSettingsControlState;
   colorScheme: OrihaRenderSettingsControlState;
   locale: OrihaRenderSettingsControlState;
   syntaxTheme: OrihaRenderSettingsControlState;
@@ -78,7 +75,6 @@ export type OrihaRenderSettingsControls = {
 };
 
 export type OrihaRenderSettingsAvailableOptions = {
-  plan: readonly TypedBridgeOption<Plan>[];
   colorScheme: readonly TypedBridgeOption<ColorScheme>[];
   locale: readonly TypedBridgeOption<OrihaLocale>[];
   syntaxTheme: readonly TypedBridgeOption<SyntaxTheme>[];
@@ -125,7 +121,6 @@ export type OrihaRenderSettingsState = {
 
 export const DEFAULT_ORIHA_RENDER_SETTINGS_DRAFT: OrihaRenderSettingsDraft =
 {
-  plan: Plan.Free,
   colorScheme: ColorScheme.Light,
   syntaxTheme: SyntaxTheme.GitHubLight,
   headingFont: HeadingFont.SystemDefault,
@@ -175,7 +170,6 @@ export function createOrihaRenderSettingsInput({
   return {
     mode: draft.mode,
     locale,
-    plan: draft.plan,
     renderingOptions: normalizeBridgeRenderingOptions({
       colorScheme: draft.colorScheme,
       appearanceStyle: draft.appearanceStyle,
@@ -211,7 +205,6 @@ export function createOrihaRenderSettingsControls({
   unavailableReason,
 }: {
   controls?: {
-    plan?: BridgeControlAvailability;
     colorScheme?: BridgeControlAvailability;
     syntaxTheme?: BridgeControlAvailability;
     headingFont?: BridgeControlAvailability;
@@ -224,10 +217,6 @@ export function createOrihaRenderSettingsControls({
   unavailableReason?: string;
 }): OrihaRenderSettingsControls {
   return {
-    plan: orihaRenderSettingsControlState(controls?.plan, resolved, {
-      resolvingReason,
-      unavailableReason,
-    }),
     colorScheme: orihaRenderSettingsControlState(
       controls?.colorScheme,
       resolved,
@@ -268,7 +257,6 @@ export function createOrihaRenderSettingsOptions({
   installedFonts?: readonly OrihaInstalledFont[];
 }): OrihaRenderSettingsAvailableOptions {
   return {
-    plan: typedOptions<Plan>(availableOptions?.plan ?? []),
     colorScheme: typedOptions<ColorScheme>(availableOptions?.colorScheme ?? []),
     locale: markdownLocaleOptions(availableOptions?.locale ?? []),
     syntaxTheme: typedOptions<SyntaxTheme>(availableOptions?.syntaxTheme ?? []),
@@ -356,7 +344,7 @@ export function orihaRenderSettingsControlState(
   if (control?.enabled === false) {
     return {
       disabled: true,
-      reason: control.reason ?? options.unavailableReason ?? "Unavailable for this plan.",
+      reason: control.reason ?? options.unavailableReason ?? "Unavailable.",
     };
   }
 

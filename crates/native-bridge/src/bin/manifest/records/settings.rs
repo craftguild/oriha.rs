@@ -40,7 +40,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             vec![
                 field("markdown", primitive("string"), false),
                 field("locale", primitive("string"), true),
-                field("plan", named("Plan"), false),
                 field("renderingOptions", named("BridgeRenderingOptions"), false),
                 field("print", named("PrintOptions"), true),
                 field("renderMode", named("RenderMode"), false),
@@ -55,7 +54,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             &[],
             vec![
                 field("locale", primitive("string"), true),
-                field("plan", named("Plan"), false),
                 field("renderingOptions", named("BridgeRenderingOptions"), false),
                 field("mode", named("RenderMode"), false),
                 field("viewport", named("Viewport"), true),
@@ -88,7 +86,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             &[],
             vec![
                 field("locale", named("OrihaBuiltinLocale"), false),
-                field("plan", named("Plan"), false),
                 field("renderingOptions", named("BridgeRenderingOptions"), false),
                 field("mode", named("RenderMode"), false),
                 field("viewport", named("Viewport"), true),
@@ -106,7 +103,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             "BridgeSettingsControls",
             &[],
             vec![
-                field("plan", named("BridgeControlAvailability"), false),
                 field("colorScheme", named("BridgeControlAvailability"), false),
                 field("syntaxTheme", named("BridgeControlAvailability"), false),
                 field("headingFont", named("BridgeControlAvailability"), false),
@@ -123,7 +119,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             "BridgeAvailableOptions",
             &[],
             vec![
-                field("plan", array(named("BridgeOption")), false),
                 field("colorScheme", array(named("BridgeOption")), false),
                 field("syntaxTheme", array(named("BridgeOption")), false),
                 field("headingFont", array(named("BridgeFontOption")), false),

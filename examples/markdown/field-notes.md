@@ -1,4 +1,4 @@
-export const paywallEyecatchMarkdown = `## Field Notes on the Domestic Cat
+## Field Notes on the Domestic Cat
 
 ![A black and white cat resting on a bamboo chair and looking at the camera](https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=80 "Photo by Manja Vitolic on Unsplash")
 
@@ -71,7 +71,7 @@ avoid staring, offer a hand for scent, and let the cat decide whether the
 meeting continues. The goal is not to win attention. The goal is to become a
 predictable part of the room.
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
   participant Human
   participant Cat
@@ -82,7 +82,7 @@ sequenceDiagram
   Human->>Cat: Gives one short cheek scratch
   Cat-->>Human: Leans in or walks away
   Human->>Cat: Respects the answer
-\`\`\`
+```
 
 The important step is the last one. When a cat leaves, the interaction is not a
 failure. It is data. The cat has learned that leaving is allowed, which makes
@@ -95,10 +95,10 @@ physics. A cat may ignore an expensive toy but worship a cardboard corner. It
 may choose the exact keyboard shortcut that closes a document. It may sit in a
 box that is clearly too small and still make the geometry work.
 
-For paywall purposes, we can express this with a deeply unserious model:
+For this typography sample, we can express this with a deeply unserious model:
 
 $$
-C_{cosmic} = \\frac{purr^2 + curiosity}{nap + gravity}
+C_{cosmic} = \frac{purr^2 + curiosity}{nap + gravity}
 $$
 
 In this equation, $purr$ increases trust, $curiosity$ increases chaos, and
@@ -116,4 +116,3 @@ basis.
 The final lesson is simple: a cat is not a tiny person, and not a tiny dog. It
 is a compact roommate with predator hardware, ritual preferences, and a private
 calendar full of invisible appointments.
-`;

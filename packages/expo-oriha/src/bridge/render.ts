@@ -4,23 +4,9 @@ import {
   stringifyBridgePayload,
   stringifyOptionalBridgePayload,
 } from "./json";
-import {
-  AppearanceStyle,
-  BodyFont,
-  CodeFont,
-  ColorScheme,
-  HeadingFont,
-  Plan,
-  RenderMode,
-  SyntaxTheme,
-  TableBorderStyle,
-} from "../types";
 import type {
-  BridgeRenderingOptions,
-  BridgeRenderInput,
   BridgeResolvedSettings,
   BridgeSettingsInput,
-  ExportOptions,
   ExportHtmlOutput,
   HtmlExportOptions,
   PreparedHtmlExport,
@@ -33,17 +19,10 @@ import type {
   TextMeasurementResult,
 } from "../types";
 
-export type BridgeRenderInputDraft = Partial<
-  Omit<BridgeRenderInput, "markdown" | "renderingOptions">
-> & {
-  markdown: string;
-  renderingOptions?: Partial<BridgeRenderingOptions>;
-};
-
-type LegacyBridgeRenderInputDraft = BridgeRenderInputDraft & {
-  exportOptions?: ExportOptions;
-  mode?: RenderMode;
-};
+import { normalizeBridgeRenderInput } from "./renderInput";
+import type { BridgeRenderInputDraft } from "./renderInput";
+export { normalizeBridgeRenderInput, normalizeBridgeRenderingOptions } from "./renderInput";
+export type { BridgeRenderInputDraft } from "./renderInput";
 
 export type HtmlExportMeasureTextBatch = (
   requests: TextMeasurementRequest[],
@@ -153,48 +132,4 @@ async function measureRequiredHtmlExportText(
     );
   }
   return measureTextBatch(preparedExport.textMeasurements.requests);
-}
-
-export function normalizeBridgeRenderInput(
-  input: BridgeRenderInputDraft,
-): BridgeRenderInput {
-  const legacyInput = input as LegacyBridgeRenderInputDraft;
-  const legacyExportOptions = legacyInput.exportOptions;
-  return {
-    markdown: input.markdown,
-    locale: input.locale,
-    plan: input.plan ?? Plan.Free,
-    renderingOptions: normalizeBridgeRenderingOptions(input.renderingOptions),
-    print: input.print ?? legacyExportOptions?.print,
-    renderMode: input.renderMode ?? legacyInput.mode ?? RenderMode.StyledHtml,
-    watermark: input.watermark ?? legacyExportOptions?.watermark,
-    sourceAttributes:
-      input.sourceAttributes ?? legacyExportOptions?.sourceAttributes ?? false,
-    tableOfContents:
-      input.tableOfContents ?? legacyExportOptions?.tableOfContents ?? false,
-    viewport: input.viewport,
-  };
-}
-
-export function normalizeBridgeRenderingOptions(
-  options?: Partial<BridgeRenderingOptions>,
-): BridgeRenderingOptions {
-  return {
-    colorScheme: options?.colorScheme ?? ColorScheme.Light,
-    appearanceStyle: options?.appearanceStyle ?? AppearanceStyle.Rich,
-    syntaxTheme: options?.syntaxTheme ?? SyntaxTheme.GitHubLight,
-    customSyntaxTheme: options?.customSyntaxTheme,
-    headingFont: options?.headingFont ?? HeadingFont.SystemDefault,
-    customHeadingFont: options?.customHeadingFont,
-    bodyFont: options?.bodyFont ?? BodyFont.SystemDefault,
-    customBodyFont: options?.customBodyFont,
-    bodyFontSizePx: options?.bodyFontSizePx,
-    codeFont: options?.codeFont ?? CodeFont.SystemDefault,
-    customCodeFont: options?.customCodeFont,
-    tableBorderStyle: options?.tableBorderStyle ?? TableBorderStyle.Inner,
-    roundedCorners: options?.roundedCorners ?? true,
-    shadows: options?.shadows ?? true,
-    fullTableData: options?.fullTableData ?? false,
-    blockBorders: options?.blockBorders ?? false,
-  };
 }

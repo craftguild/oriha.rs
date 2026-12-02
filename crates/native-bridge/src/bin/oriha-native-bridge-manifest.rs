@@ -152,11 +152,6 @@ fn bridge_manifest() -> BridgeManifest {
             enum_spec("RenderPatchStrategy", RENDER_PATCH_STRATEGY),
             enum_spec("RenderPatchFallbackReason", RENDER_PATCH_FALLBACK_REASON),
             enum_spec("BridgeFeature", BRIDGE_FEATURE),
-            enum_spec(
-                "UsageAnalyticsOutboxCommandKind",
-                USAGE_ANALYTICS_OUTBOX_COMMAND_KIND,
-            ),
-            enum_spec("Plan", PLAN),
             enum_spec("ColorScheme", COLOR_SCHEME),
             enum_spec("SyntaxTheme", SYNTAX_THEME),
             enum_spec("HeadingFont", HEADING_FONT),

@@ -1,6 +1,9 @@
-# Rename to Oriha
+# Rename to Oriha (0.2.0 history)
 
-Markdown Document Engine is now Oriha. This is a breaking rename with no
+This guide records the breaking rename introduced in 0.2.0.
+For the current rendering-only contract, follow the [0.3.0 migration](rendering-only-0.3.md); its telemetry removal and prepared-record versions supersede the corresponding sections below.
+
+Markdown Document Engine became Oriha. This is a breaking rename with no
 compatibility aliases. The npm package version is unchanged by this source
 change; publishing a new package is a separate step.
 

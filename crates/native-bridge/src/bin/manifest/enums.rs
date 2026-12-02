@@ -45,24 +45,12 @@ pub(super) const BRIDGE_FEATURE: &[(&str, &str)] = &[
     ("RawHtml", "rawHtml"),
     ("PdfExport", "pdfExport"),
     ("Callouts", "callouts"),
-    ("RemovePdfWatermark", "removePdfWatermark"),
-    ("PrioritySupport", "prioritySupport"),
     ("Plantuml", "plantuml"),
     ("Mermaid", "mermaid"),
     ("Math", "math"),
     ("SyntaxThemeCustomization", "syntaxThemeCustomization"),
     ("FontCustomization", "fontCustomization"),
 ];
-
-pub(super) const USAGE_ANALYTICS_OUTBOX_COMMAND_KIND: &[(&str, &str)] = &[
-    ("LoadEnvelopes", "loadEnvelopes"),
-    ("WriteEnvelope", "writeEnvelope"),
-    ("DeleteEnvelope", "deleteEnvelope"),
-    ("PurgeEnvelopes", "purgeEnvelopes"),
-    ("SendHttp", "sendHttp"),
-];
-
-pub(super) const PLAN: &[(&str, &str)] = &[("Free", "free"), ("Premium", "premium")];
 
 pub(super) const COLOR_SCHEME: &[(&str, &str)] = &[("Light", "light"), ("Dark", "dark")];
 

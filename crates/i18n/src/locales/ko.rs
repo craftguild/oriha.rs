@@ -1,6 +1,6 @@
 use crate::{
     ColorSchemeMessages, CoreMessages, FontMessages, LocaleMessages, LocaleOptionMessages,
-    LockedReasonMessages, PlanMessages, SettingsMessages, TableBorderStyleMessages,
+    SettingsMessages, TableBorderStyleMessages,
 };
 
 use super::SYNTAX_THEME_NAMES;
@@ -24,12 +24,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             zh_hans: "중국어 간체",
             zh_hant: "중국어 번체",
         },
-        plan: PlanMessages {
-            free_label: "무료",
-            free_description: "기본 Markdown 및 GFM",
-            premium_label: "프리미엄",
-            premium_description: "콜아웃, 다이어그램, 수식, 구문 테마, 글꼴",
-        },
         color_scheme: ColorSchemeMessages {
             light_label: "라이트",
             dark_label: "다크",
@@ -48,14 +42,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             all: "모든 테두리",
             vertical: "세로만",
             horizontal: "가로만",
-        },
-        locked_reason: LockedReasonMessages {
-            syntax_theme: "구문 테마 사용자 지정에는 프리미엄 플랜이 필요합니다.",
-            heading_font: "제목 글꼴 사용자 지정에는 프리미엄 플랜이 필요합니다.",
-            body_font: "본문 글꼴 사용자 지정에는 프리미엄 플랜이 필요합니다.",
-            code_font: "코드 글꼴 사용자 지정에는 프리미엄 플랜이 필요합니다.",
-            callouts: "콜아웃에는 프리미엄 플랜이 필요합니다.",
-            diagrams_and_math: "PlantUML, Mermaid 및 수식 렌더링에는 프리미엄 플랜이 필요합니다.",
         },
     },
 };

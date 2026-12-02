@@ -8,10 +8,6 @@ members = [
     "crates/latex",
     "crates/mermaid",
     "crates/plantuml",
-    "crates/stats-client",
-    "crates/stats-ingest",
-    "crates/stats-schema",
-    "crates/stats-viewer",
     "crates/uniffi-bindgen",
     "crates/wasm",
     "crates/windows-bridge",
@@ -46,8 +42,6 @@ oriha-native-bridge = { path = "crates/native-bridge" }
 oriha-latex = { path = "crates/latex" }
 oriha-mermaid = { path = "crates/mermaid" }
 oriha-plantuml = { path = "crates/plantuml" }
-oriha-stats-client = { path = "crates/stats-client" }
-oriha-stats-schema = { path = "crates/stats-schema" }
 qrcode = "0.14"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0"

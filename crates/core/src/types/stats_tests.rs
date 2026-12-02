@@ -10,7 +10,6 @@ fn render_stats_json_contract_is_versioned_and_camel_case() {
     stats.record_heading_level(2);
     stats.record_code_block_language("ts");
     stats.record_callout_kind("WARNING");
-    stats.record_locked_feature(LockedFeatureKind::Math);
     stats.record_unsupported(UnsupportedKind::PlantumlDiagram);
     stats.record_issue(RenderIssueKind::UnknownError);
     stats.finalize();
@@ -20,13 +19,12 @@ fn render_stats_json_contract_is_versioned_and_camel_case() {
     assert_eq!(
         value,
         serde_json::json!({
-            "schemaVersion": 1,
+            "schemaVersion": 2,
             "totalBlocks": 7,
             "blocksByKind": [{ "kind": "heading", "count": 1 }],
             "headingsByLevel": [{ "kind": "h2", "count": 1 }],
             "codeBlocksByLanguageKind": [{ "kind": "typescript", "count": 1 }],
             "calloutsByKind": [{ "kind": "warning", "count": 1 }],
-            "lockedFeaturesByKind": [{ "kind": "math", "count": 1 }],
             "unsupportedByKind": [{ "kind": "plantumlDiagram", "count": 1 }],
             "issuesByKind": [{ "kind": "unknownError", "count": 1 }]
         })
@@ -34,7 +32,7 @@ fn render_stats_json_contract_is_versioned_and_camel_case() {
 
     let decoded: RenderStats =
         serde_json::from_value(value).expect("stats JSON should deserialize");
-    assert_eq!(decoded.schema_version, 1);
+    assert_eq!(decoded.schema_version, 2);
     assert_eq!(
         kind_count(&decoded.code_blocks_by_language_kind, "typescript"),
         1
@@ -49,7 +47,6 @@ fn render_stats_kind_catalog_exposes_the_stats_allowlists() {
     assert_eq!(catalog.heading_levels, HEADING_LEVEL_ORDER);
     assert_eq!(catalog.code_language_kinds, CODE_LANGUAGE_ORDER);
     assert_eq!(catalog.callout_kinds, CALLOUT_KIND_ORDER);
-    assert_eq!(catalog.locked_feature_kinds, LOCKED_FEATURE_ORDER);
     assert_eq!(catalog.unsupported_kinds, UNSUPPORTED_KIND_ORDER);
     assert_eq!(catalog.issue_kinds, ISSUE_KIND_ORDER);
 }

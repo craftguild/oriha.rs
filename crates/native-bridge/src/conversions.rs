@@ -5,13 +5,8 @@ use measurements::*;
 mod patches;
 #[allow(unused_imports)]
 use patches::*;
-mod analytics;
-#[allow(unused_imports)]
-use analytics::*;
 
 use std::collections::{BTreeMap, HashMap};
-
-use oriha_stats_client as stats_client;
 
 use crate::types::*;
 
@@ -163,11 +158,6 @@ impl From<oriha_core::RenderStats> for RenderStats {
                 .map(Into::into)
                 .collect(),
             callouts_by_kind: value.callouts_by_kind.into_iter().map(Into::into).collect(),
-            locked_features_by_kind: value
-                .locked_features_by_kind
-                .into_iter()
-                .map(Into::into)
-                .collect(),
             unsupported_by_kind: value
                 .unsupported_by_kind
                 .into_iter()
@@ -195,11 +185,6 @@ impl From<RenderStats> for oriha_core::RenderStats {
                 .map(Into::into)
                 .collect(),
             callouts_by_kind: value.callouts_by_kind.into_iter().map(Into::into).collect(),
-            locked_features_by_kind: value
-                .locked_features_by_kind
-                .into_iter()
-                .map(Into::into)
-                .collect(),
             unsupported_by_kind: value
                 .unsupported_by_kind
                 .into_iter()

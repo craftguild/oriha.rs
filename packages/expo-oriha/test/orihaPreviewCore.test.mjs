@@ -188,7 +188,6 @@ test("buildPdfRenderInput keeps source markdown and applies print options", () =
   const input = buildPdfRenderInput(
     {
       markdown: "# Source",
-      plan: "premium",
       renderingOptions: {
         colorScheme: "light",
         appearanceStyle: "rich",
@@ -248,7 +247,7 @@ test("buildPdfRenderInput keeps source markdown and applies print options", () =
   assert.equal(input.watermark, undefined);
 });
 
-test("PDF watermark option normalization stays plan-agnostic", () => {
+test("PDF watermark option normalization uses only caller content", () => {
   assert.equal(resolvePdfWatermark(undefined, undefined), undefined);
   assert.deepEqual(
     resolvePdfWatermark(
@@ -257,7 +256,7 @@ test("PDF watermark option normalization stays plan-agnostic", () => {
     ),
     {
       imageSrc: "data:image/png;base64,abc",
-      opacity: 0.1,
+      opacity: undefined,
       text: "Requested",
     },
   );
@@ -268,7 +267,7 @@ test("PDF watermark option normalization stays plan-agnostic", () => {
   assert.deepEqual(resolvePdfWatermark(undefined, { text: " " }), {
     imageSrc: undefined,
     opacity: undefined,
-    text: "Generated with markup",
+    text: "",
   });
 });
 
@@ -539,4 +538,14 @@ test("shouldRecoverPreviewSourceAfterLoad reloads only stale sources with output
     }),
     false,
   );
+});
+
+
+test("PDF watermark rejects implicit activation and partial legacy content", () => {
+  for (const old of [true, { opacity: 0.2 }, { text: "Reader", url: "https://example.com" }]) {
+    assert.throws(() => resolvePdfWatermark({text: "Base"}, old), TypeError);
+  }
+  const explicit = {text: "", imageSrc: "data:image/svg+xml,%3Csvg%3E%3C/svg%3E", opacity: 0.25};
+  assert.deepEqual(resolvePdfWatermark(undefined, explicit), explicit);
+  assert.deepEqual(resolvePdfWatermark(explicit, undefined), explicit);
 });

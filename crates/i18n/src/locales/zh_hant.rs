@@ -1,6 +1,6 @@
 use crate::{
     ColorSchemeMessages, CoreMessages, FontMessages, LocaleMessages, LocaleOptionMessages,
-    LockedReasonMessages, PlanMessages, SettingsMessages, TableBorderStyleMessages,
+    SettingsMessages, TableBorderStyleMessages,
 };
 
 use super::SYNTAX_THEME_NAMES;
@@ -24,12 +24,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             zh_hans: "簡體中文",
             zh_hant: "繁體中文",
         },
-        plan: PlanMessages {
-            free_label: "免費",
-            free_description: "核心 Markdown 與 GFM",
-            premium_label: "進階版",
-            premium_description: "提示區塊、圖表、數學公式、語法主題與字型",
-        },
         color_scheme: ColorSchemeMessages {
             light_label: "淺色",
             dark_label: "深色",
@@ -47,14 +41,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             all: "全部邊框",
             vertical: "僅垂直",
             horizontal: "僅水平",
-        },
-        locked_reason: LockedReasonMessages {
-            syntax_theme: "自訂語法主題需要進階版。",
-            heading_font: "自訂標題字型需要進階版。",
-            body_font: "自訂內文字型需要進階版。",
-            code_font: "自訂程式碼字型需要進階版。",
-            callouts: "提示區塊需要進階版。",
-            diagrams_and_math: "PlantUML、Mermaid 與數學公式算繪需要進階版。",
         },
     },
 };

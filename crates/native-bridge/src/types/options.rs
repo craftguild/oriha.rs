@@ -1,14 +1,6 @@
 // Public native render-option and diagnostic enumerations.
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize, uniffi::Enum)]
-pub enum Plan {
-    #[serde(rename = "free")]
-    Free,
-    #[serde(rename = "premium")]
-    Premium,
-}
-
-#[derive(Clone, Debug, Deserialize, PartialEq, Eq, Serialize, uniffi::Enum)]
 pub enum ColorScheme {
     #[serde(rename = "light")]
     Light,

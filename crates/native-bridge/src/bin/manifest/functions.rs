@@ -69,41 +69,5 @@ pub(super) fn functions() -> Vec<FunctionSpec> {
             named("ExportHtmlOutput"),
             true,
         ),
-        function(
-            "usageAnalyticsOutboxStartEnqueue",
-            vec![
-                param("input", named("UsageAnalyticsOutboxEnqueueStartInput")),
-                param("nowMs", primitive("number")),
-            ],
-            named("UsageAnalyticsOutboxStep"),
-            true,
-        ),
-        function(
-            "usageAnalyticsOutboxStartDrain",
-            vec![
-                param("input", named("UsageAnalyticsOutboxStartInput")),
-                param("nowMs", primitive("number")),
-            ],
-            named("UsageAnalyticsOutboxStep"),
-            true,
-        ),
-        function(
-            "usageAnalyticsOutboxStartDeliveryStateChange",
-            vec![param(
-                "input",
-                named("UsageAnalyticsOutboxDeliveryStateInput"),
-            )],
-            named("UsageAnalyticsOutboxStep"),
-            true,
-        ),
-        function(
-            "usageAnalyticsOutboxResume",
-            vec![
-                param("input", named("UsageAnalyticsOutboxResumeInput")),
-                param("nowMs", primitive("number")),
-            ],
-            named("UsageAnalyticsOutboxStep"),
-            true,
-        ),
     ]
 }

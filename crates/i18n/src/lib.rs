@@ -83,12 +83,10 @@ pub struct CoreMessages {
 #[derive(Clone, Copy, Debug)]
 pub struct SettingsMessages {
     pub locale: LocaleOptionMessages,
-    pub plan: PlanMessages,
     pub color_scheme: ColorSchemeMessages,
     pub syntax_theme: SyntaxThemeMessages,
     pub font: FontMessages,
     pub table_border_style: TableBorderStyleMessages,
-    pub locked_reason: LockedReasonMessages,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -114,14 +112,6 @@ impl LocaleOptionMessages {
             I18nLocale::ZhHant => self.zh_hant,
         }
     }
-}
-
-#[derive(Clone, Copy, Debug)]
-pub struct PlanMessages {
-    pub free_label: &'static str,
-    pub free_description: &'static str,
-    pub premium_label: &'static str,
-    pub premium_description: &'static str,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -165,16 +155,6 @@ pub struct TableBorderStyleMessages {
     pub all: &'static str,
     pub vertical: &'static str,
     pub horizontal: &'static str,
-}
-
-#[derive(Clone, Copy, Debug)]
-pub struct LockedReasonMessages {
-    pub syntax_theme: &'static str,
-    pub heading_font: &'static str,
-    pub body_font: &'static str,
-    pub code_font: &'static str,
-    pub callouts: &'static str,
-    pub diagrams_and_math: &'static str,
 }
 
 pub fn messages(locale: I18nLocale) -> &'static LocaleMessages {
@@ -269,9 +249,7 @@ mod tests {
             let messages = messages(*locale);
             assert!(!messages.core.code_copy_label.is_empty());
             assert!(!messages.core.footnotes_title.is_empty());
-            assert!(!messages.settings.plan.free_label.is_empty());
             assert!(!messages.settings.table_border_style.inner.is_empty());
-            assert!(!messages.settings.locked_reason.syntax_theme.is_empty());
             assert!(!messages.settings.locale.label(*locale).is_empty());
             assert_eq!(
                 supported_locale_options(*locale).len(),

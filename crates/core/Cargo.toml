@@ -13,7 +13,6 @@ oriha-i18n.workspace = true
 oriha-latex.workspace = true
 oriha-mermaid.workspace = true
 oriha-plantuml.workspace = true
-qrcode.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

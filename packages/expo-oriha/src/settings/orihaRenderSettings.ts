@@ -132,7 +132,6 @@ export function useOrihaRenderSettings({
   const previewInput = useMemo<Omit<BridgeRenderInput, "markdown">>(
     () => ({
       locale: effectiveLocale,
-      plan: effectiveInput.plan,
       renderingOptions: normalizeBridgeRenderingOptions(
         effectiveInput.renderingOptions,
       ),

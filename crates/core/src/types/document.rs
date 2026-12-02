@@ -1,7 +1,7 @@
 use super::*;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RenderInput {
     pub markdown: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]

@@ -1,5 +1,6 @@
 ---
 source: crates/core/tests/json_contract.rs
+assertion_line: 370
 expression: output
 ---
 {
@@ -27,8 +28,7 @@ expression: output
           "kind": "invalidTextMetricsJson"
         }
       ],
-      "lockedFeaturesByKind": [],
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "totalBlocks": 0,
       "unsupportedByKind": []
     }

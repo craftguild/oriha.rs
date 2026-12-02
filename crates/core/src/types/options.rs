@@ -1,9 +1,5 @@
 use super::*;
 
-pub const DEFAULT_WATERMARK_TEXT: &str = "Generated with markup";
-pub const DEFAULT_WATERMARK_URL: &str = "https://markup.progressiveworks.co";
-pub const WATERMARK_URL_ENV_VAR: &str = "MARKUP_WATERMARK_URL";
-
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct AppearanceOptions {
@@ -136,7 +132,7 @@ pub struct PrintOptions {
 }
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct WatermarkOptions {
     pub text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -145,53 +141,8 @@ pub struct WatermarkOptions {
     pub opacity: Option<f32>,
 }
 
-pub fn default_watermark_options() -> WatermarkOptions {
-    let url = std::env::var(WATERMARK_URL_ENV_VAR)
-        .ok()
-        .filter(|value| !value.trim().is_empty())
-        .unwrap_or_else(|| DEFAULT_WATERMARK_URL.to_string());
-    WatermarkOptions {
-        text: DEFAULT_WATERMARK_TEXT.to_string(),
-        image_src: Some(qr_svg_data_url(&url)),
-        opacity: None,
-    }
-}
-
-fn qr_svg_data_url(value: &str) -> String {
-    let code =
-        qrcode::QrCode::new(value.as_bytes()).expect("default watermark QR payload should fit");
-    let svg = code
-        .render::<qrcode::render::svg::Color>()
-        .min_dimensions(96, 96)
-        .dark_color(qrcode::render::svg::Color("#111827"))
-        .light_color(qrcode::render::svg::Color("transparent"))
-        .build();
-    format!(
-        "data:image/svg+xml,{}",
-        percent_encode_data_url_component(&svg)
-    )
-}
-
-fn percent_encode_data_url_component(value: &str) -> String {
-    let mut encoded = String::with_capacity(value.len());
-    for byte in value.bytes() {
-        match byte {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' | b' ' | b'\n' => {
-                encoded.push(char::from(byte))
-            }
-            _ => {
-                const HEX: &[u8; 16] = b"0123456789ABCDEF";
-                encoded.push('%');
-                encoded.push(char::from(HEX[usize::from(byte >> 4)]));
-                encoded.push(char::from(HEX[usize::from(byte & 0x0f)]));
-            }
-        }
-    }
-    encoded.replace(' ', "%20").replace('\n', "")
-}
-
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RenderOptions {
     #[serde(default, skip_serializing_if = "CodeBlockOptions::is_default")]
     pub code_block: CodeBlockOptions,

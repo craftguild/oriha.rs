@@ -43,20 +43,8 @@ class ExpoOrihaModule : Module() {
       OrihaRustBridge.renderPreparedHtmlExportJson(preparedJson, measureResultsJson)
     }
 
-    AsyncFunction("usageAnalyticsOutboxStartEnqueue") { inputJson: String, nowMs: Double ->
-      OrihaRustBridge.usageAnalyticsOutboxStartEnqueueJson(inputJson, nowMs)
-    }
 
-    AsyncFunction("usageAnalyticsOutboxStartDrain") { inputJson: String, nowMs: Double ->
-      OrihaRustBridge.usageAnalyticsOutboxStartDrainJson(inputJson, nowMs)
-    }
 
-    AsyncFunction("usageAnalyticsOutboxStartDeliveryStateChange") { inputJson: String ->
-      OrihaRustBridge.usageAnalyticsOutboxStartDeliveryStateChangeJson(inputJson)
-    }
 
-    AsyncFunction("usageAnalyticsOutboxResume") { inputJson: String, nowMs: Double ->
-      OrihaRustBridge.usageAnalyticsOutboxResumeJson(inputJson, nowMs)
-    }
   }
 }

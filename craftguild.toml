@@ -12,7 +12,7 @@ paths = ["Cargo.toml", "Cargo.lock", "crates", "packages/expo-oriha", "Makefile"
 manifest = "Cargo.toml"
 lockfile = "Cargo.lock"
 workspace = true
-packages = ["oriha", "oriha-core", "oriha-diagram", "oriha-i18n", "oriha-latex", "oriha-mermaid", "oriha-native-bridge", "oriha-plantuml", "oriha-stats-client", "oriha-stats-ingest", "oriha-stats-schema", "oriha-stats-viewer", "oriha-uniffi-bindgen", "oriha-wasm", "oriha-windows-bridge"]
+packages = ["oriha", "oriha-core", "oriha-diagram", "oriha-i18n", "oriha-latex", "oriha-mermaid", "oriha-native-bridge", "oriha-plantuml", "oriha-uniffi-bindgen", "oriha-wasm", "oriha-windows-bridge"]
 [[releases.npm]]
 manifest = "packages/expo-oriha/package.json"
 lockfile = "packages/expo-oriha/package-lock.json"
@@ -53,12 +53,8 @@ manifest = "Cargo.toml"
 "oriha-i18n" = []
 "oriha-latex" = []
 "oriha-mermaid" = ["oriha-diagram"]
-"oriha-native-bridge" = ["oriha-core", "oriha-i18n", "oriha-stats-client"]
+"oriha-native-bridge" = ["oriha-core", "oriha-i18n"]
 "oriha-plantuml" = ["oriha-diagram"]
-"oriha-stats-client" = ["oriha-core", "oriha-stats-schema"]
-"oriha-stats-ingest" = ["oriha-core", "oriha-stats-schema"]
-"oriha-stats-schema" = ["oriha-core"]
-"oriha-stats-viewer" = ["oriha-core"]
 "oriha-uniffi-bindgen" = []
 "oriha-wasm" = ["oriha-core"]
 "oriha-windows-bridge" = ["oriha-native-bridge"]
@@ -422,7 +418,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/native-bridge/src/{conversions.rs,diagnostics.rs,lib.rs,plan_policy.rs,render.rs,settings.rs,stats.rs,types.rs,usage_analytics.rs}"
+pattern = "crates/native-bridge/src/{conversions.rs,diagnostics.rs,lib.rs,render_input.rs,render.rs,settings.rs,stats.rs,types.rs}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -442,12 +438,12 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/native-bridge/src/bin/manifest/records/{analytics.rs,diagnostics.rs,measurements.rs,prepared.rs,rendering.rs,settings.rs}"
+pattern = "crates/native-bridge/src/bin/manifest/records/{diagnostics.rs,measurements.rs,prepared.rs,rendering.rs,settings.rs}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/native-bridge/src/conversions/{analytics.rs,measurements.rs,patches.rs}"
+pattern = "crates/native-bridge/src/conversions/{measurements.rs,patches.rs}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -457,7 +453,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/native-bridge/src/types/{analytics.rs,measurements.rs,options.rs,settings.rs}"
+pattern = "crates/native-bridge/src/types/{measurements.rs,options.rs,settings.rs}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -522,51 +518,6 @@ role = "test"
 reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
 
 [[sources]]
-pattern = "crates/stats-client/src/{envelope.rs,lib.rs,payload.rs,types.rs,workflow.rs}"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "crates/stats-client/src/workflow/delivery.rs"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "crates/stats-client/tests/outbox.rs"
-role = "test"
-reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
-
-[[sources]]
-pattern = "crates/stats-ingest/src/{app.rs,config.rs,lib.rs,main.rs,state_store.rs,writer.rs}"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "crates/stats-ingest/tests/temporal.rs"
-role = "test"
-reason = "Statistics timestamp compatibility and retention safety regressions"
-
-[[sources]]
-pattern = "crates/stats-schema/src/lib.rs"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "crates/stats-schema/tests/validation.rs"
-role = "test"
-reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
-
-[[sources]]
-pattern = "crates/stats-viewer/src/{aggregate.rs,error.rs,lib.rs,main.rs,model.rs,reader.rs,report.rs,time.rs}"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "crates/stats-viewer/tests/{production_archive.rs,report.rs}"
-role = "test"
-reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
-
-[[sources]]
 pattern = "crates/uniffi-bindgen/src/main.rs"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
@@ -602,17 +553,17 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "examples/expo-preview/components/{gauge-button.tsx,premium-cta-banner.tsx,premium-sparkle-icon.tsx}"
+pattern = "examples/expo-preview/components/{gauge-button.tsx}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "examples/expo-preview/components/showcase/{OrihaShowcase.tsx,showcaseAnalytics.tsx,showcaseComponents.tsx,showcaseConfig.ts,showcaseFonts.tsx,showcaseRuntime.tsx,showcaseSettings.tsx,showcaseStyles.tsx,showcaseVersion.tsx}"
+pattern = "examples/expo-preview/components/showcase/{OrihaShowcase.tsx,showcaseComponents.tsx,showcaseConfig.ts,showcaseFonts.tsx,showcaseRuntime.tsx,showcaseSettings.tsx,showcaseStyles.tsx,showcaseVersion.tsx}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "examples/expo-preview/lib/{paywall-eyecatch-markdown.ts,sample-markdown.ts}"
+pattern = "examples/expo-preview/lib/{field-notes-markdown.ts,sample-markdown.ts}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -662,7 +613,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "packages/expo-oriha/src/bridge/{ExpoOrihaModule.ts,json.ts,render.ts,version.ts}"
+pattern = "packages/expo-oriha/src/bridge/{ExpoOrihaModule.ts,json.ts,render.ts,renderInput.ts,version.ts}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -692,12 +643,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "packages/expo-oriha/src/usage-analytics/{usageAnalytics.ts,usageAnalyticsOutbox.ts,usageAnalyticsOutboxCore.ts,usageAnalyticsOutboxStore.ts,usageAnalyticsOutboxTransport.ts,usageAnalyticsReporter.ts}"
-role = "implementation"
-reason = "First-party runtime, generator, packaging, example, build or verification implementation"
-
-[[sources]]
-pattern = "packages/expo-oriha/test/{fontRegistryCss.test.mjs,fontRegistryStorage.test.mjs,fontRegistryStoragePort.test.mjs,orihaPreviewCore.test.mjs,usageAnalyticsOutbox.test.mjs}"
+pattern = "packages/expo-oriha/test/{fontRegistryCss.test.mjs,fontRegistryStorage.test.mjs,fontRegistryStoragePort.test.mjs,orihaPreviewCore.test.mjs,renderInput.test.mjs}"
 role = "test"
 reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
 

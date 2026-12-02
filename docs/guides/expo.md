@@ -2,10 +2,9 @@
 
 Expo module wrapper for the Oriha Rust document engine.
 
-The public JS API accepts a typed bridge input. Callers choose a plan and
-catalog options; the Rust `oriha-native-bridge` crate resolves those choices into
-the native core input and appends bridge policy warnings to
-`RenderOutput.diagnostics` when a locked option is clamped.
+The public JS API accepts typed rendering options.
+All supported rendering, syntax themes and installed fonts are available to every caller.
+Applications own their commercial policy and any optional watermark content.
 
 ```ts
 import {
@@ -13,7 +12,6 @@ import {
   ColorScheme,
   OrihaPdfOrientation,
   OrihaPdfPaperSize,
-  Plan,
   SyntaxTheme,
   TableBorderStyle,
   prepareMarkdownLayout,
@@ -22,7 +20,6 @@ import {
 
 const layout = await prepareMarkdownLayout({
   markdown,
-  plan: Plan.Premium,
   renderingOptions: {
     colorScheme: ColorScheme.Dark,
     syntaxTheme: SyntaxTheme.TokyoNight,
@@ -34,13 +31,8 @@ const output = await renderPreparedMarkdown(layout, []);
 Use `nativeBridgeVersionInfo()` to inspect the bundled Rust bridge version and
 build git hash.
 
-Use `resolveRenderSettings()` to build UI controls from the bridge-resolved
-`availableOptions` and `controls` payload. The Rust bridge localizes option
-labels for the requested locale and reports locked controls when the selected
-plan clamps a setting. Free enables GFM, raw HTML, syntax highlighting, dark
-mode, tables, and task lists, but clamps callouts, diagrams, math, custom syntax
-themes, and fonts. Premium enables callouts, math, Mermaid, PlantUML, syntax
-theme customization, and font customization.
+Use `resolveRenderSettings()` for localized option catalogs and effective rendering settings.
+No subscription information is required or accepted.
 
 For React Native callers, `useOrihaRenderSettings()` wraps the default
 settings draft, bridge resolution, localized options, control availability, and
@@ -66,7 +58,6 @@ export options.
 <OrihaPreview
   markdown={markdown}
   input={{
-    plan: Plan.Premium,
     renderingOptions: {
       colorScheme: ColorScheme.Dark,
       appearanceStyle: AppearanceStyle.Rich,
@@ -97,13 +88,69 @@ await previewRef.current?.exportPdf({
 });
 ```
 
-When the bridge applies a default free-plan PDF watermark, the watermark is
-centered at the bottom of the screen and at the bottom of each printed/PDF page.
-The default content is a QR code pointing to
-`https://markup.progressiveworks.co` with the text `Generated with markup`.
-Set `MARKUP_WATERMARK_URL` in the native runtime environment to override the QR
-payload URL. Passing an explicit PDF `watermark` option overrides the default;
-passing `watermark: false` removes it when the plan allows removal.
+### Explicit PDF watermarks
+
+Oriha has no built-in branding, default QR payload, subscription state or automatic watermark.
+The caller supplies `WatermarkOptions` through the preview handle's PDF export options:
+
+```ts
+import type { WatermarkOptions } from "@craftguild/expo-oriha";
+
+const watermark: WatermarkOptions = {
+  text: "Generated with Reader",
+  opacity: 0.2,
+};
+await previewRef.current?.exportPdf({ watermark });
+```
+
+`text` is required; use an empty string for image-only output.
+`imageSrc` is optional and accepts an image URI, including a data URI.
+For a QR watermark, generate the QR image in the application and pass its SVG or PNG data URI as `imageSrc`; Oriha does not turn a URL into a QR code.
+`opacity` is optional, with a supported range from 0 to 1.
+
+```ts
+const watermark: WatermarkOptions = {
+  text: "Reader copy",
+  imageSrc: `data:image/svg+xml,${encodeURIComponent(qrSvg)}`,
+  opacity: 0.2,
+};
+await previewRef.current?.exportPdf({ watermark });
+await previewRef.current?.exportPdf({ watermark: false });
+```
+
+Here `qrSvg` is the application's already-generated SVG string.
+Omitting the PDF option inherits only an explicitly supplied base input watermark; without one there is no watermark.
+Passing an object replaces the whole watermark, while `false` clears it regardless of any app entitlement.
+The same content object can be passed as the top-level `watermark` field of `prepareMarkdownLayout` input or the native `RenderInput.watermark` field.
+The CLI accepts explicit `--watermark-text`, `--watermark-image` and `--watermark-opacity` arguments.
+
+### Local watermark images
+
+Read a local image into a data URI before passing it to Oriha.
+The renderer writes `imageSrc` into HTML and does not read filesystem paths or convert React Native asset handles.
+In particular, iOS HTML printing does not support local asset URLs; the [Expo Print documentation](https://docs.expo.dev/versions/latest/sdk/print/) recommends embedded Base64 content.
+For a PNG file already accessible to the app, the [Expo FileSystem API](https://docs.expo.dev/versions/latest/sdk/filesystem/#base64) can read its bytes:
+
+```ts
+import { File } from "expo-file-system";
+
+const base64 = await new File(localPngUri).base64();
+await previewRef.current?.exportPdf({
+  watermark: {
+    text: "",
+    imageSrc: `data:image/png;base64,${base64}`,
+    opacity: 0.2,
+  },
+});
+```
+
+`localPngUri` is the app-accessible URI of the PNG file.
+Use the actual image MIME type for JPEG, SVG or other supported image content.
+For a bundled asset, first resolve it to a readable local URI using the app's asset loader.
+A remote URL is not required, and passing a raw path does not make Oriha embed the file.
+
+The former `watermark: true`, partial watermark objects without `text`, `plan`, and native render-input `mode` / `exportOptions` aliases are unsupported in the 0.3.0 contract.
+See the [breaking migration guide](rendering-only-0.3.md) for exact field and rebuild requirements.
 
 `OrihaProvider` owns one hidden offscreen measurement WebView shared by
 `OrihaPreview` instances, and also installs a root overlay host for package

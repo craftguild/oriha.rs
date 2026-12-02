@@ -5,7 +5,7 @@ import { useOrihaContext } from "../provider/OrihaProvider";
 import { defaultOrihaFormatMessage } from "../runtime/expoRuntimeI18n";
 import { normalizeBridgeRenderInput } from "../bridge/render";
 import { buildInstalledFontFaceCss } from "../fonts/fontRegistry";
-import { ColorScheme, Plan } from "../types";
+import { ColorScheme } from "../types";
 import { normalizeOrihaPreviewDebugOptions } from "./orihaPreviewDebug";
 import { buildViewerHtml } from "./orihaPreviewHtml";
 import { PATCH_RESULT_TIMEOUT_MS } from "./orihaPreviewPatchController";
@@ -86,7 +86,6 @@ export function usePreviewRenderController({
   const previewInput = useMemo<BridgeRenderInput>(
     () =>
       normalizeBridgeRenderInput({
-        plan: Plan.Free,
         locale: oriha?.i18n.locale,
         ...input,
         renderingOptions: {

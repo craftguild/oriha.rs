@@ -1,6 +1,6 @@
 use crate::{
     ColorSchemeMessages, CoreMessages, FontMessages, LocaleMessages, LocaleOptionMessages,
-    LockedReasonMessages, PlanMessages, SettingsMessages, TableBorderStyleMessages,
+    SettingsMessages, TableBorderStyleMessages,
 };
 
 use super::SYNTAX_THEME_NAMES;
@@ -24,12 +24,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             zh_hans: "簡体字中国語",
             zh_hant: "繁体字中国語",
         },
-        plan: PlanMessages {
-            free_label: "無料",
-            free_description: "基本的な Markdown と GFM",
-            premium_label: "プレミアム",
-            premium_description: "コールアウト、図、数式、シンタックステーマ、フォント",
-        },
         color_scheme: ColorSchemeMessages {
             light_label: "ライト",
             dark_label: "ダーク",
@@ -49,15 +43,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             all: "すべて",
             vertical: "縦線のみ",
             horizontal: "横線のみ",
-        },
-        locked_reason: LockedReasonMessages {
-            syntax_theme: "シンタックステーマのカスタマイズにはプレミアムプランが必要です。",
-            heading_font: "見出しフォントのカスタマイズにはプレミアムプランが必要です。",
-            body_font: "本文フォントのカスタマイズにはプレミアムプランが必要です。",
-            code_font: "コードフォントのカスタマイズにはプレミアムプランが必要です。",
-            callouts: "コールアウトにはプレミアムプランが必要です。",
-            diagrams_and_math:
-                "PlantUML、Mermaid、数式レンダリングにはプレミアムプランが必要です。",
         },
     },
 };

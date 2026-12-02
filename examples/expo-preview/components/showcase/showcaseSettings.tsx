@@ -50,14 +50,6 @@ export function SettingsControls({
         onSelect={onSampleChange}
       />
       <OptionRow
-        disabled={controls.plan.disabled}
-        disabledReason={controls.plan.reason}
-        label="Plan"
-        options={options.plan}
-        selectedId={effectiveInput.plan}
-        onSelect={(plan) => onDraftChange('plan', plan)}
-      />
-      <OptionRow
         disabled={controls.locale.disabled}
         disabledReason={controls.locale.reason}
         label="Locale"

@@ -7,8 +7,6 @@ import type {
 } from "../types";
 
 export const DEFAULT_PDF_MARGIN = "12mm";
-export const DEFAULT_PDF_WATERMARK_TEXT = "Generated with markup";
-export const DEFAULT_PDF_WATERMARK_URL = "https://markup.progressiveworks.co";
 const DEFAULT_PDF_ORIENTATION: OrihaPdfOrientation = "Portrait";
 const DEFAULT_PDF_PAPER_SIZE: OrihaPdfPaperSize = "A4";
 const LANDSCAPE_PDF_ORIENTATION: OrihaPdfOrientation = "Landscape";
@@ -70,32 +68,30 @@ export function resolvePdfWatermark(
   if (requestedWatermark === false) {
     return undefined;
   }
-  if (requestedWatermark) {
-    return normalizeWatermark({
-      ...defaultPdfWatermark(),
-      ...existingWatermark,
-      ...requestedWatermark,
-    });
+  if (requestedWatermark !== undefined) {
+    return normalizeWatermark(requestedWatermark);
   }
   return existingWatermark;
 }
 
-export function defaultPdfWatermark(): WatermarkOptions {
-  return {
-    text: DEFAULT_PDF_WATERMARK_TEXT,
-  };
-}
-
 export function normalizeWatermark(
-  watermark: Partial<WatermarkOptions>,
+  watermark: WatermarkOptions,
 ): WatermarkOptions {
+  if (typeof watermark !== "object" || watermark === null || Array.isArray(watermark) || typeof watermark.text !== "string") {
+    throw new TypeError("watermark must be an object with explicit text (use an empty string for image-only output)");
+  }
+  for (const key of Object.keys(watermark)) {
+    if (!["text", "imageSrc", "opacity"].includes(key)) {
+      throw new TypeError(`Unsupported watermark field: ${key}`);
+    }
+  }
   return {
     imageSrc: watermark.imageSrc,
     opacity: watermark.opacity,
     text:
       typeof watermark.text === "string" && watermark.text.trim().length > 0
         ? watermark.text
-        : DEFAULT_PDF_WATERMARK_TEXT,
+        : "",
   };
 }
 

@@ -37,26 +37,4 @@ enum OrihaRustBridge {
     renderPreparedHtmlExportJson(preparedJson: preparedJson, textMetricsJson: measureResultsJson)
   }
 
-  static func startUsageAnalyticsOutboxEnqueueJson(_ inputJson: String, _ nowMs: Double) -> String {
-    usageAnalyticsOutboxStartEnqueueJson(inputJson: inputJson, nowMs: analyticsMillis(nowMs))
-  }
-
-  static func startUsageAnalyticsOutboxDrainJson(_ inputJson: String, _ nowMs: Double) -> String {
-    usageAnalyticsOutboxStartDrainJson(inputJson: inputJson, nowMs: analyticsMillis(nowMs))
-  }
-
-  static func startUsageAnalyticsOutboxDeliveryStateChangeJson(_ inputJson: String) -> String {
-    usageAnalyticsOutboxStartDeliveryStateChangeJson(inputJson: inputJson)
-  }
-
-  static func resumeUsageAnalyticsOutboxJson(_ inputJson: String, _ nowMs: Double) -> String {
-    usageAnalyticsOutboxResumeJson(inputJson: inputJson, nowMs: analyticsMillis(nowMs))
-  }
-
-  private static func analyticsMillis(_ value: Double) -> UInt64 {
-    guard value.isFinite, value > 0 else {
-      return 0
-    }
-    return UInt64(value)
-  }
 }

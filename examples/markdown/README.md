@@ -4,7 +4,7 @@
 theme engine, diagrams, callout extension, and dense document rendering through
 the `oriha render` subcommand.
 
-`paywall-eyecatch.md` is a longer real-world article sample about cats, with a
+`field-notes.md` is a longer real-world article sample about cats, with a
 photo, tables, sequence diagram, callouts, task list, and playful math.
 
 Default decorated HTML:
@@ -13,10 +13,10 @@ Default decorated HTML:
 cargo run -p oriha -- render examples/markdown/comprehensive.md
 ```
 
-Paywall eyecatch HTML:
+Field-notes article HTML:
 
 ```sh
-cargo run -p oriha -- render examples/markdown/paywall-eyecatch.md
+cargo run -p oriha -- render examples/markdown/field-notes.md
 ```
 
 Plain semantic HTML without generated CSS:

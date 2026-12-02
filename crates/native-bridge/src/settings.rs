@@ -5,7 +5,6 @@ use oriha_i18n::{
 use serde::Serialize;
 
 use crate::diagnostics::bridge_diagnostic;
-use crate::plan_policy::{apply_plan_policy, BridgeInput};
 use crate::types::*;
 
 #[uniffi::export]
@@ -36,79 +35,40 @@ pub fn resolve_render_settings_json(input_json: String) -> String {
 
 fn resolve_render_settings_inner(input: RenderInput) -> BridgeResolvedSettings {
     let locale = resolve_locale(input.locale.as_deref());
-    let BridgeInput {
-        input, diagnostics, ..
-    } = apply_plan_policy(input);
-    let premium = matches!(input.plan, Plan::Premium);
     let catalog = messages(locale);
     BridgeResolvedSettings {
         resolved_locale: locale.code().to_string(),
         effective_input: BridgeEffectiveSettingsInput::from_input(input.clone(), locale),
-        controls: controls_for_plan(premium, catalog),
-        available_options: available_options_for_input(&input, catalog, locale),
-        features: bridge_features_for_plan(&input.plan),
-        diagnostics,
+        controls: controls(),
+        available_options: available_options(catalog, locale),
+        features: bridge_features(),
+        diagnostics: Vec::new(),
     }
 }
 
-fn controls_for_plan(premium: bool, catalog: &LocaleMessages) -> BridgeSettingsControls {
+fn controls() -> BridgeSettingsControls {
     BridgeSettingsControls {
-        plan: enabled_control(),
         color_scheme: enabled_control(),
-        syntax_theme: premium_control(premium, catalog.settings.locked_reason.syntax_theme),
-        heading_font: premium_control(premium, catalog.settings.locked_reason.heading_font),
-        body_font: premium_control(premium, catalog.settings.locked_reason.body_font),
-        code_font: premium_control(premium, catalog.settings.locked_reason.code_font),
+        syntax_theme: enabled_control(),
+        heading_font: enabled_control(),
+        body_font: enabled_control(),
+        code_font: enabled_control(),
         table_border_style: enabled_control(),
     }
 }
-
 fn enabled_control() -> BridgeControlAvailability {
     BridgeControlAvailability {
         enabled: true,
         reason: None,
     }
 }
-
-fn premium_control(premium: bool, reason: &str) -> BridgeControlAvailability {
-    BridgeControlAvailability {
-        enabled: premium,
-        reason: (!premium).then(|| reason.to_string()),
-    }
-}
-
-fn available_options_for_input(
-    input: &RenderInput,
-    catalog: &LocaleMessages,
-    locale: I18nLocale,
-) -> BridgeAvailableOptions {
-    let premium = matches!(input.plan, Plan::Premium);
+fn available_options(catalog: &LocaleMessages, locale: I18nLocale) -> BridgeAvailableOptions {
     BridgeAvailableOptions {
-        plan: catalog_plan_options(catalog),
         color_scheme: catalog_color_scheme_options(catalog),
-        syntax_theme: if premium {
-            catalog_syntax_theme_options(catalog_syntax_themes(), catalog)
-        } else {
-            catalog_syntax_theme_options(
-                vec![input.rendering_options.syntax_theme.clone()],
-                catalog,
-            )
-        },
-        heading_font: if premium {
-            catalog_heading_font_options(catalog_heading_fonts(), catalog)
-        } else {
-            catalog_heading_font_options(vec![HeadingFont::SystemDefault], catalog)
-        },
-        body_font: if premium {
-            catalog_body_font_options(catalog_body_fonts(), catalog)
-        } else {
-            catalog_body_font_options(vec![BodyFont::SystemDefault], catalog)
-        },
-        code_font: if premium {
-            catalog_code_font_options(catalog_code_fonts(), catalog)
-        } else {
-            catalog_code_font_options(vec![CodeFont::SystemDefault], catalog)
-        },
+        syntax_theme: catalog_syntax_theme_options(catalog_syntax_themes(), catalog),
+        heading_font: catalog_heading_font_options(catalog_heading_fonts(), catalog),
+        body_font: catalog_body_font_options(catalog_body_fonts(), catalog),
+        code_font: catalog_code_font_options(catalog_code_fonts(), catalog),
         table_border_style: catalog_table_border_style_options(catalog),
         locale: catalog_locale_options(locale),
     }
@@ -121,13 +81,6 @@ fn option<T: Serialize>(id: T, label: &str) -> BridgeOption {
         description: None,
         family: None,
         recommended: false,
-    }
-}
-
-fn option_with_description<T: Serialize>(id: T, label: &str, description: &str) -> BridgeOption {
-    BridgeOption {
-        description: Some(description.to_string()),
-        ..option(id, label)
     }
 }
 
@@ -165,14 +118,6 @@ fn option_id<T: Serialize>(id: &T) -> String {
         .ok()
         .and_then(|value| value.as_str().map(ToOwned::to_owned))
         .unwrap_or_default()
-}
-
-fn catalog_plan_options(catalog: &LocaleMessages) -> Vec<BridgeOption> {
-    let plan = catalog.settings.plan;
-    vec![
-        option_with_description(Plan::Free, plan.free_label, plan.free_description),
-        option_with_description(Plan::Premium, plan.premium_label, plan.premium_description),
-    ]
 }
 
 fn catalog_color_scheme_options(catalog: &LocaleMessages) -> Vec<BridgeOption> {
@@ -357,8 +302,8 @@ fn catalog_code_fonts() -> Vec<CodeFont> {
     vec![CodeFont::SystemDefault, CodeFont::Custom]
 }
 
-fn bridge_features_for_plan(plan: &Plan) -> Vec<BridgeFeature> {
-    let mut features = vec![
+fn bridge_features() -> Vec<BridgeFeature> {
+    vec![
         BridgeFeature::Gfm,
         BridgeFeature::SyntaxHighlight,
         BridgeFeature::DarkMode,
@@ -367,22 +312,11 @@ fn bridge_features_for_plan(plan: &Plan) -> Vec<BridgeFeature> {
         BridgeFeature::Footnotes,
         BridgeFeature::RawHtml,
         BridgeFeature::PdfExport,
-    ];
-    if matches!(plan, Plan::Premium) {
-        features.extend([
-            BridgeFeature::Callouts,
-            BridgeFeature::RemovePdfWatermark,
-            BridgeFeature::PrioritySupport,
-        ]);
-    }
-    if matches!(plan, Plan::Premium) {
-        features.extend([
-            BridgeFeature::Plantuml,
-            BridgeFeature::Mermaid,
-            BridgeFeature::Math,
-            BridgeFeature::SyntaxThemeCustomization,
-            BridgeFeature::FontCustomization,
-        ]);
-    }
-    features
+        BridgeFeature::Callouts,
+        BridgeFeature::Plantuml,
+        BridgeFeature::Mermaid,
+        BridgeFeature::Math,
+        BridgeFeature::SyntaxThemeCustomization,
+        BridgeFeature::FontCustomization,
+    ]
 }

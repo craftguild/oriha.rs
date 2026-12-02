@@ -122,24 +122,6 @@ export const styles = StyleSheet.create({
     gap: 10,
     padding: 10,
   },
-  usageAnalytics: {
-    borderColor: '#dbe3ec',
-    borderRadius: 8,
-    borderWidth: StyleSheet.hairlineWidth,
-    gap: 8,
-    padding: 10,
-  },
-  usageAnalyticsHeader: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
-    justifyContent: 'space-between',
-  },
-  usageAnalyticsText: {
-    flex: 1,
-    gap: 2,
-    minWidth: 0,
-  },
   componentsSection: {
     borderColor: '#dbe3ec',
     borderRadius: 8,

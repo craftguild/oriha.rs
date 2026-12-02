@@ -1,4 +1,4 @@
-// Independent gauge, premium-banner and router-tab component examples.
+// Independent gauge and router-tab component examples.
 import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { ColorScheme } from '@craftguild/expo-oriha';

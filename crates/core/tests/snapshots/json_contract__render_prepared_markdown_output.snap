@@ -1,5 +1,6 @@
 ---
 source: crates/core/tests/json_contract.rs
+assertion_line: 312
 expression: output
 ---
 {
@@ -237,8 +238,7 @@ expression: output
         "kind": "unclosedCallout"
       }
     ],
-    "lockedFeaturesByKind": [],
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "totalBlocks": 14,
     "unsupportedByKind": []
   }

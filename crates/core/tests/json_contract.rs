@@ -613,3 +613,17 @@ fn styled_math_patch_render_input(markdown: &str) -> RenderInput {
         ..RenderInput::default()
     }
 }
+
+#[test]
+fn json_rejects_removed_bridge_policy_and_nested_watermark_fields() {
+    for input in [
+        serde_json::json!({"markdown": "# Current", "plan": "premium"}),
+        serde_json::json!({"markdown": "# Current", "renderOptions": {"watermark": true}}),
+        serde_json::json!({"markdown": "# Current", "renderOptions": {"watermark": {"text": "x", "enabled": true}}}),
+    ] {
+        let output: serde_json::Value =
+            serde_json::from_str(&oriha_core::render_json(&input.to_string())).unwrap();
+        assert_eq!(output["diagnostics"][0]["code"], "input.invalid_json");
+        assert_eq!(output["html"], "");
+    }
+}

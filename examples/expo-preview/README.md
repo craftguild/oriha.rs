@@ -9,13 +9,10 @@ are:
 - `OrihaProvider` wrapping the preview surface
 - `OrihaPreview` rendering a Markdown string
 - a typed `BridgeRenderInput` built from package enums/catalog options
-- `resolveRenderSettings` disabling controls and filtering options by the
-  package's plan policy
+- `resolveRenderSettings` supplying localized rendering options
 - `useOrihaFonts` refreshing, installing, uninstalling, and selecting
   local fonts
 - a compact progress-gauge button used by the font installer
-- a Premium CTA banner with an animated hue-gradient sparkle icon
-- `createUsageAnalyticsReporter` queuing render statistics from `onRendered`
 - `nativeBridgeVersionInfo` showing the bundled Rust bridge version
 - `onRendered` / `onRenderError` callbacks for render state
 
@@ -42,17 +39,6 @@ iOS commands. Native builds require Rust and the platform SDK; see the
 [package README](../../packages/expo-oriha/README.md) for build details. No npm
 publication or registry login is needed to use this local dependency.
 
-To enable the Usage Analytics control, pass both your ingestion endpoint and
-public write token at start time:
-
-```bash
-EXPO_PUBLIC_MARKUP_STATS_INGEST_URL=https://stats.example.invalid/ingest \
-EXPO_PUBLIC_MARKUP_STATS_API_KEY=xxxxx npm start
-```
-
-The analytics example sends renderer statistics only; it does not send the
-Markdown document text.
-
 Because the package contains a native Expo module, use a development build or a
 simulator/device build for runtime verification. Expo Go does not include this
 native module.
@@ -62,16 +48,12 @@ native module.
 Copy [.env.example](.env.example) to `.env.local` in this app directory. Leave
 values empty to render without sample-service connections.
 
-- Set `EXPO_PUBLIC_MARKUP_STATS_INGEST_URL` and
-  `EXPO_PUBLIC_MARKUP_STATS_API_KEY` for statistics delivery, then explicitly
-  enable **Usage Analytics** in the app. Both values are required; delivery is
-  disabled on startup. Only render statistics are queued, without document text.
 - Set `EXPO_PUBLIC_FONT_REGISTRY_URL` to your registry index URL to refresh and
   install font packs. Without it, ordinary rendering and local fonts still work.
 
 [Expo environment variables](https://docs.expo.dev/guides/environment-variables/)
 use static `process.env.EXPO_PUBLIC_*` references and are embedded in the client
-bundle. Use only a client-distributable ingestion key, never a server secret.
+bundle. Use only public registry URLs.
 Reload the app after changing values. There are no default service URLs.
 
 ## Files To Read
@@ -79,7 +61,7 @@ Reload the app after changing values. There are no default service URLs.
 - `components/showcase/OrihaShowcase.tsx` contains the sample app: settings on top, rendered
   Markdown below.
 - `index.js` registers the sample app with Expo.
-- `lib/sample-markdown.ts` and `lib/paywall-eyecatch-markdown.ts` contain sample
+- `lib/sample-markdown.ts` and `lib/field-notes-markdown.ts` contain sample
   Markdown documents.
 
 

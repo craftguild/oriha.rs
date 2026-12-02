@@ -53,16 +53,6 @@ const CODE_LANGUAGE_ORDER: &[&str] = &[
 ];
 
 const CALLOUT_KIND_ORDER: &[&str] = &["note", "tip", "important", "warning", "caution", "other"];
-const LOCKED_FEATURE_ORDER: &[&str] = &[
-    "syntaxTheme",
-    "headingFont",
-    "bodyFont",
-    "codeFont",
-    "callout",
-    "mermaid",
-    "plantuml",
-    "math",
-];
 const UNSUPPORTED_KIND_ORDER: &[&str] = &["plantumlDiagram", "unknownUnsupported"];
 const ISSUE_KIND_ORDER: &[&str] = &[
     "unclosedFencedCodeBlock",
@@ -91,7 +81,6 @@ pub struct RenderStats {
     pub headings_by_level: Vec<KindCount>,
     pub code_blocks_by_language_kind: Vec<KindCount>,
     pub callouts_by_kind: Vec<KindCount>,
-    pub locked_features_by_kind: Vec<KindCount>,
     pub unsupported_by_kind: Vec<KindCount>,
     pub issues_by_kind: Vec<KindCount>,
 }
@@ -102,7 +91,6 @@ pub enum RenderStatsBucket {
     HeadingsByLevel,
     CodeBlocksByLanguageKind,
     CalloutsByKind,
-    LockedFeaturesByKind,
     UnsupportedByKind,
     IssuesByKind,
 }
@@ -114,7 +102,6 @@ impl RenderStatsBucket {
             Self::HeadingsByLevel => HEADING_LEVEL_ORDER,
             Self::CodeBlocksByLanguageKind => CODE_LANGUAGE_ORDER,
             Self::CalloutsByKind => CALLOUT_KIND_ORDER,
-            Self::LockedFeaturesByKind => LOCKED_FEATURE_ORDER,
             Self::UnsupportedByKind => UNSUPPORTED_KIND_ORDER,
             Self::IssuesByKind => ISSUE_KIND_ORDER,
         }
@@ -127,7 +114,6 @@ pub struct RenderStatsKindCatalog {
     pub heading_levels: &'static [&'static str],
     pub code_language_kinds: &'static [&'static str],
     pub callout_kinds: &'static [&'static str],
-    pub locked_feature_kinds: &'static [&'static str],
     pub unsupported_kinds: &'static [&'static str],
     pub issue_kinds: &'static [&'static str],
 }
@@ -138,7 +124,6 @@ pub const fn render_stats_kind_catalog() -> RenderStatsKindCatalog {
         heading_levels: HEADING_LEVEL_ORDER,
         code_language_kinds: CODE_LANGUAGE_ORDER,
         callout_kinds: CALLOUT_KIND_ORDER,
-        locked_feature_kinds: LOCKED_FEATURE_ORDER,
         unsupported_kinds: UNSUPPORTED_KIND_ORDER,
         issue_kinds: ISSUE_KIND_ORDER,
     }
@@ -161,7 +146,6 @@ impl Default for RenderStats {
             headings_by_level: Vec::new(),
             code_blocks_by_language_kind: Vec::new(),
             callouts_by_kind: Vec::new(),
-            locked_features_by_kind: Vec::new(),
             unsupported_by_kind: Vec::new(),
             issues_by_kind: Vec::new(),
         }
@@ -196,10 +180,6 @@ impl RenderStats {
         increment_kind_count(&mut self.callouts_by_kind, canonical_callout_kind(kind));
     }
 
-    pub fn record_locked_feature(&mut self, kind: LockedFeatureKind) {
-        increment_kind_count(&mut self.locked_features_by_kind, kind.as_str());
-    }
-
     pub fn record_unsupported(&mut self, kind: UnsupportedKind) {
         increment_kind_count(&mut self.unsupported_by_kind, kind.as_str());
     }
@@ -223,10 +203,6 @@ impl RenderStats {
             &other.code_blocks_by_language_kind,
         );
         merge_kind_counts(&mut self.callouts_by_kind, &other.callouts_by_kind);
-        merge_kind_counts(
-            &mut self.locked_features_by_kind,
-            &other.locked_features_by_kind,
-        );
         merge_kind_counts(&mut self.unsupported_by_kind, &other.unsupported_by_kind);
         merge_kind_counts(&mut self.issues_by_kind, &other.issues_by_kind);
         self.finalize();
@@ -237,14 +213,13 @@ impl RenderStats {
         sort_kind_counts(&mut self.headings_by_level, HEADING_LEVEL_ORDER);
         sort_kind_counts(&mut self.code_blocks_by_language_kind, CODE_LANGUAGE_ORDER);
         sort_kind_counts(&mut self.callouts_by_kind, CALLOUT_KIND_ORDER);
-        sort_kind_counts(&mut self.locked_features_by_kind, LOCKED_FEATURE_ORDER);
         sort_kind_counts(&mut self.unsupported_by_kind, UNSUPPORTED_KIND_ORDER);
         sort_kind_counts(&mut self.issues_by_kind, ISSUE_KIND_ORDER);
     }
 }
 
 pub const fn render_stats_schema_version() -> u32 {
-    1
+    2
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]

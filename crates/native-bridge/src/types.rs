@@ -2,7 +2,6 @@
 // UniFFI includes module_path!() in type metadata. These responsibility files
 // share this namespace to preserve existing Swift/Kotlin ABI checksums.
 include!("types/measurements.rs");
-include!("types/analytics.rs");
 include!("types/settings.rs");
 include!("types/options.rs");
 
@@ -12,11 +11,10 @@ use oriha_i18n::I18nLocale;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct RenderInput {
     pub markdown: String,
     pub locale: Option<String>,
-    pub plan: Plan,
     pub rendering_options: RenderingOptions,
     pub print: Option<PrintOptions>,
     pub render_mode: RenderMode,
@@ -27,7 +25,7 @@ pub struct RenderInput {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct RenderingOptions {
     pub color_scheme: ColorScheme,
     pub appearance_style: AppearanceStyle,
@@ -52,7 +50,6 @@ impl Default for RenderInput {
         Self {
             markdown: String::new(),
             locale: None,
-            plan: Plan::Free,
             rendering_options: RenderingOptions::default(),
             print: None,
             render_mode: RenderMode::StyledHtml,
@@ -127,38 +124,32 @@ impl Default for HtmlExportOptions {
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PreparedMarkdownLayout {
     pub version: u32,
     pub input: RenderInput,
     pub text_measurements: TextMeasurementBatch,
-    pub policy_diagnostics: Vec<RenderDiagnostic>,
-    #[serde(default)]
-    pub policy_stats: RenderStats,
+    pub diagnostics: Vec<RenderDiagnostic>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PreparedMarkdownPatch {
     pub version: u32,
     pub previous_snapshot: Option<RenderSnapshot>,
     pub input: RenderInput,
     pub text_measurements: TextMeasurementBatch,
-    pub policy_diagnostics: Vec<RenderDiagnostic>,
-    #[serde(default)]
-    pub policy_stats: RenderStats,
+    pub diagnostics: Vec<RenderDiagnostic>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PreparedHtmlExport {
     pub version: u32,
     pub input: RenderInput,
     pub options: HtmlExportOptions,
     pub text_measurements: TextMeasurementBatch,
-    pub policy_diagnostics: Vec<RenderDiagnostic>,
-    #[serde(default)]
-    pub policy_stats: RenderStats,
+    pub diagnostics: Vec<RenderDiagnostic>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, uniffi::Record)]
@@ -173,7 +164,6 @@ impl From<BridgeSettingsInput> for RenderInput {
         Self {
             markdown: String::new(),
             locale: value.locale,
-            plan: value.plan,
             rendering_options: value.rendering_options,
             print: None,
             render_mode: value.mode,
@@ -186,7 +176,7 @@ impl From<BridgeSettingsInput> for RenderInput {
 }
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, uniffi::Record)]
-#[serde(default, rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct WatermarkOptions {
     pub text: String,
     pub image_src: Option<String>,
@@ -260,25 +250,23 @@ pub struct RenderStats {
     pub headings_by_level: Vec<KindCount>,
     pub code_blocks_by_language_kind: Vec<KindCount>,
     pub callouts_by_kind: Vec<KindCount>,
-    pub locked_features_by_kind: Vec<KindCount>,
     pub unsupported_by_kind: Vec<KindCount>,
     pub issues_by_kind: Vec<KindCount>,
 }
 
 pub(crate) const fn render_stats_schema_version() -> u32 {
-    1
+    2
 }
 
 impl Default for RenderStats {
     fn default() -> Self {
         Self {
-            schema_version: 1,
+            schema_version: render_stats_schema_version(),
             total_blocks: 0,
             blocks_by_kind: Vec::new(),
             headings_by_level: Vec::new(),
             code_blocks_by_language_kind: Vec::new(),
             callouts_by_kind: Vec::new(),
-            locked_features_by_kind: Vec::new(),
             unsupported_by_kind: Vec::new(),
             issues_by_kind: Vec::new(),
         }

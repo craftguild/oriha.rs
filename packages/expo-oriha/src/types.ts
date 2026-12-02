@@ -21,7 +21,6 @@ export type {
   BridgeSettingsInput,
   ExportHtmlInput,
   ExportHtmlOutput,
-  ExportOptions,
   FontFamilySpec,
   HtmlExportOptions,
   KindCount,
@@ -50,18 +49,6 @@ export type {
   TextMeasurementRun,
   TextMeasurementRunResult,
   TextMeasurementStyle,
-  HttpHeader,
-  SendHttpContext,
-  UsageAnalyticsOutboxCommand,
-  UsageAnalyticsOutboxCommandResult,
-  UsageAnalyticsOutboxConfig,
-  UsageAnalyticsOutboxDeliveryStateInput,
-  UsageAnalyticsOutboxEnqueueStartInput,
-  UsageAnalyticsOutboxResumeInput,
-  UsageAnalyticsOutboxStartInput,
-  UsageAnalyticsOutboxStep,
-  UsageAnalyticsRenderPayloadInput,
-  UsageAnalyticsStoredEnvelope,
   Viewport,
   WatermarkOptions,
 } from "../generated/generatedBridgeTypes";
@@ -72,7 +59,6 @@ export {
   CodeFont,
   ColorScheme,
   HeadingFont,
-  Plan,
   RenderAssetKind,
   RenderDiagnosticEngine,
   RenderDiagnosticSeverity,
@@ -81,7 +67,6 @@ export {
   RenderPatchStrategy,
   SyntaxTheme,
   TableBorderStyle,
-  UsageAnalyticsOutboxCommandKind,
 } from "../generated/generatedBridgeTypes";
 
 export type RenderInput = BridgeRenderInput;
@@ -115,7 +100,7 @@ export type OrihaPdfExportOptions = {
   paperSize?: OrihaPdfPaperSize;
   orientation?: OrihaPdfOrientation;
   margin?: string;
-  watermark?: false | Partial<WatermarkOptions>;
+  watermark?: false | WatermarkOptions;
   renderingOptions?: Partial<BridgeRenderingOptions>;
 };
 

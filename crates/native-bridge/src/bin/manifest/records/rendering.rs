@@ -30,16 +30,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
             ],
         ),
         record(
-            "ExportOptions",
-            &[],
-            vec![
-                field("watermark", named("WatermarkOptions"), true),
-                field("sourceAttributes", primitive("boolean"), true),
-                field("tableOfContents", primitive("boolean"), true),
-                field("print", named("PrintOptions"), true),
-            ],
-        ),
-        record(
             "HtmlExportOptions",
             &[],
             vec![
@@ -142,7 +132,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
                 field("headingsByLevel", array(named("KindCount")), false),
                 field("codeBlocksByLanguageKind", array(named("KindCount")), false),
                 field("calloutsByKind", array(named("KindCount")), false),
-                field("lockedFeaturesByKind", array(named("KindCount")), false),
                 field("unsupportedByKind", array(named("KindCount")), false),
                 field("issuesByKind", array(named("KindCount")), false),
             ],

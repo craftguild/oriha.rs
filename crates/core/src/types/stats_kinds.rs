@@ -44,33 +44,6 @@ impl RenderBlockKind {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum LockedFeatureKind {
-    SyntaxTheme,
-    HeadingFont,
-    BodyFont,
-    CodeFont,
-    Callout,
-    Mermaid,
-    Plantuml,
-    Math,
-}
-
-impl LockedFeatureKind {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::SyntaxTheme => "syntaxTheme",
-            Self::HeadingFont => "headingFont",
-            Self::BodyFont => "bodyFont",
-            Self::CodeFont => "codeFont",
-            Self::Callout => "callout",
-            Self::Mermaid => "mermaid",
-            Self::Plantuml => "plantuml",
-            Self::Math => "math",
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnsupportedKind {
     PlantumlDiagram,
     UnknownUnsupported,

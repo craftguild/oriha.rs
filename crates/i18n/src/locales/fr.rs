@@ -1,6 +1,6 @@
 use crate::{
     ColorSchemeMessages, CoreMessages, FontMessages, LocaleMessages, LocaleOptionMessages,
-    LockedReasonMessages, PlanMessages, SettingsMessages, TableBorderStyleMessages,
+    SettingsMessages, TableBorderStyleMessages,
 };
 
 use super::SYNTAX_THEME_NAMES;
@@ -24,12 +24,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             zh_hans: "Chinois simplifié",
             zh_hant: "Chinois traditionnel",
         },
-        plan: PlanMessages {
-            free_label: "Gratuit",
-            free_description: "Markdown de base et GFM",
-            premium_label: "Premium",
-            premium_description: "Callouts, diagrammes, maths, thèmes de syntaxe et polices",
-        },
         color_scheme: ColorSchemeMessages {
             light_label: "Clair",
             dark_label: "Sombre",
@@ -48,15 +42,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             all: "Toutes les bordures",
             vertical: "Verticales uniquement",
             horizontal: "Horizontales uniquement",
-        },
-        locked_reason: LockedReasonMessages {
-            syntax_theme: "La personnalisation du thème de syntaxe nécessite le plan Premium.",
-            heading_font: "La personnalisation de la police des titres nécessite le plan Premium.",
-            body_font: "La personnalisation de la police du corps nécessite le plan Premium.",
-            code_font: "La personnalisation de la police de code nécessite le plan Premium.",
-            callouts: "Les callouts nécessitent le plan Premium.",
-            diagrams_and_math:
-                "PlantUML, Mermaid et le rendu mathématique nécessitent le plan Premium.",
         },
     },
 };

@@ -16,8 +16,7 @@ and version remain separate from the pinned Craftguild standards version.
 | Font registry deployment | Independently built server/browser code and the generated font registry assets | Its own bundle graph, installed asset hashes and retained font licenses |
 | Optional Wasm/Windows bridge | The explicitly built target's library and binding outputs | Its own target graph and output inventory; these are not part of the Expo npm payload |
 
-The manifest emitter, UniFFI generator, PlantUML fixture CLI and stats utilities
-are repository tools. They are not included in the Expo package's `files`
+The manifest emitter, UniFFI generator and PlantUML fixture CLI are repository tools. They are not included in the Expo package's `files`
 inventory. Preserve their machine-readable output and operational contracts;
 do not count their dependencies as if they were bundled application code.
 

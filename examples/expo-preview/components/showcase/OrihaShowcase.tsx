@@ -1,22 +1,19 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import {
   OrihaProvider,
   OrihaPreview,
-  Plan,
   useOrihaFonts,
   useOrihaRenderSettings,
   type OrihaLocale,
   type RenderOutput,
 } from '@craftguild/expo-oriha';
-import { PremiumCtaBanner } from '@/components/premium-cta-banner';
-import { paywallEyecatchMarkdown } from '@/lib/paywall-eyecatch-markdown';
+import { fieldNotesMarkdown } from '@/lib/field-notes-markdown';
 import { sampleMarkdown } from '@/lib/sample-markdown';
 import { SettingsControls } from "./showcaseSettings";
 import type { TypedBridgeOption, MarkdownSampleId } from "./showcaseSettings";
 import { PHONE_LAYOUT_MAX_WIDTH, styles } from "./showcaseStyles";
 import { useFontInstallerActions, FontInstaller } from "./showcaseFonts";
-import { useUsageAnalytics, UsageAnalyticsControl } from "./showcaseAnalytics";
 import { useBridgeVersionInfo, BridgeVersionSection } from "./showcaseVersion";
 import { formatError } from "./showcaseRuntime";
 import { resolveFontRegistryConfig } from "./showcaseConfig";
@@ -33,7 +30,7 @@ export const markdownSamples = [
   {
     id: 'eyecatch',
     label: 'Eyecatch',
-    markdown: paywallEyecatchMarkdown,
+    markdown: fieldNotesMarkdown,
   },
 ] satisfies readonly (TypedBridgeOption<MarkdownSampleId> & { markdown: string })[];
 
@@ -71,7 +68,7 @@ function OrihaPreviewShowcase({
   const [renderError, setRenderError] = useState<string | null>(null);
   const { width } = useWindowDimensions();
   const showsRouterTabsPreview = width <= PHONE_LAYOUT_MAX_WIDTH;
-  // The SDK owns bridge resolution, plan clamping, localized option labels, and
+  // The SDK owns bridge resolution, localized option labels, and
   // installed-font selection mapping. The preview keeps only UI-only state here.
   const {
     controls,
@@ -99,16 +96,6 @@ function OrihaPreviewShowcase({
     refreshFontRegistry,
     uninstallFont,
   });
-  const {
-    enabled: usageAnalyticsEnabled,
-    isConfigured: usageAnalyticsConfigured,
-    recordRender: recordUsageAnalyticsRender,
-    status: usageAnalyticsStatus,
-    toggle: toggleUsageAnalytics,
-  } = useUsageAnalytics({
-    effectiveLocale,
-    plan: draft.plan,
-  });
   const bridgeVersion = useBridgeVersionInfo();
   const selectedMarkdown =
     markdownSamples.find((sample) => sample.id === sampleId)?.markdown ?? sampleMarkdown;
@@ -117,9 +104,8 @@ function OrihaPreviewShowcase({
     (output: RenderOutput) => {
       setRenderError(null);
       setStats(output.stats);
-      recordUsageAnalyticsRender(output);
     },
-    [recordUsageAnalyticsRender],
+    [],
   );
 
   const handleRenderError = useCallback((error: unknown) => {
@@ -158,12 +144,6 @@ function OrihaPreviewShowcase({
               status={fontStatus}
             />
 
-            <UsageAnalyticsControl
-              enabled={usageAnalyticsEnabled}
-              isConfigured={usageAnalyticsConfigured}
-              onToggle={toggleUsageAnalytics}
-              status={usageAnalyticsStatus}
-            />
 
             <ComponentsSection />
 
@@ -199,15 +179,6 @@ function OrihaPreviewShowcase({
             }}
           />
         </View>
-        {draft.plan === Plan.Free ? (
-          <PremiumCtaBanner
-            colorScheme={draft.colorScheme}
-            locale={locale}
-            onPress={() => {
-              Alert.alert('Premium CTA', 'Connect a paywall here.');
-            }}
-          />
-        ) : null}
       </View>
       {showsRouterTabsPreview ? <RouterTabsPreview colorScheme={draft.colorScheme} /> : null}
     </View>

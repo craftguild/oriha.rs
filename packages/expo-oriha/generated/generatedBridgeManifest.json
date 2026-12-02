@@ -181,14 +181,6 @@
           "value": "callouts"
         },
         {
-          "name": "RemovePdfWatermark",
-          "value": "removePdfWatermark"
-        },
-        {
-          "name": "PrioritySupport",
-          "value": "prioritySupport"
-        },
-        {
           "name": "Plantuml",
           "value": "plantuml"
         },
@@ -207,44 +199,6 @@
         {
           "name": "FontCustomization",
           "value": "fontCustomization"
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxCommandKind",
-      "variants": [
-        {
-          "name": "LoadEnvelopes",
-          "value": "loadEnvelopes"
-        },
-        {
-          "name": "WriteEnvelope",
-          "value": "writeEnvelope"
-        },
-        {
-          "name": "DeleteEnvelope",
-          "value": "deleteEnvelope"
-        },
-        {
-          "name": "PurgeEnvelopes",
-          "value": "purgeEnvelopes"
-        },
-        {
-          "name": "SendHttp",
-          "value": "sendHttp"
-        }
-      ]
-    },
-    {
-      "name": "Plan",
-      "variants": [
-        {
-          "name": "Free",
-          "value": "free"
-        },
-        {
-          "name": "Premium",
-          "value": "premium"
         }
       ]
     },
@@ -541,14 +495,6 @@
           "optional": true
         },
         {
-          "name": "plan",
-          "typeRef": {
-            "kind": "named",
-            "name": "Plan"
-          },
-          "optional": false
-        },
-        {
           "name": "renderingOptions",
           "typeRef": {
             "kind": "named",
@@ -616,14 +562,6 @@
             "name": "string"
           },
           "optional": true
-        },
-        {
-          "name": "plan",
-          "typeRef": {
-            "kind": "named",
-            "name": "Plan"
-          },
-          "optional": false
         },
         {
           "name": "renderingOptions",
@@ -796,14 +734,6 @@
           "optional": false
         },
         {
-          "name": "plan",
-          "typeRef": {
-            "kind": "named",
-            "name": "Plan"
-          },
-          "optional": false
-        },
-        {
           "name": "renderingOptions",
           "typeRef": {
             "kind": "named",
@@ -853,14 +783,6 @@
     {
       "name": "BridgeSettingsControls",
       "fields": [
-        {
-          "name": "plan",
-          "typeRef": {
-            "kind": "named",
-            "name": "BridgeControlAvailability"
-          },
-          "optional": false
-        },
         {
           "name": "colorScheme",
           "typeRef": {
@@ -914,17 +836,6 @@
     {
       "name": "BridgeAvailableOptions",
       "fields": [
-        {
-          "name": "plan",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "BridgeOption"
-            }
-          },
-          "optional": false
-        },
         {
           "name": "colorScheme",
           "typeRef": {
@@ -1137,43 +1048,6 @@
           "typeRef": {
             "kind": "primitive",
             "name": "boolean"
-          },
-          "optional": true
-        }
-      ]
-    },
-    {
-      "name": "ExportOptions",
-      "fields": [
-        {
-          "name": "watermark",
-          "typeRef": {
-            "kind": "named",
-            "name": "WatermarkOptions"
-          },
-          "optional": true
-        },
-        {
-          "name": "sourceAttributes",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": true
-        },
-        {
-          "name": "tableOfContents",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": true
-        },
-        {
-          "name": "print",
-          "typeRef": {
-            "kind": "named",
-            "name": "PrintOptions"
           },
           "optional": true
         }
@@ -1621,17 +1495,6 @@
           "optional": false
         },
         {
-          "name": "lockedFeaturesByKind",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "KindCount"
-            }
-          },
-          "optional": false
-        },
-        {
           "name": "unsupportedByKind",
           "typeRef": {
             "kind": "array",
@@ -1673,454 +1536,6 @@
             "name": "number"
           },
           "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxConfig",
-      "fields": [
-        {
-          "name": "ingestUrl",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "apiKey",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "requestTimeoutMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        },
-        {
-          "name": "maxQueuedEvents",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        },
-        {
-          "name": "retentionMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsRenderPayloadInput",
-      "fields": [
-        {
-          "name": "platform",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "appVersion",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "buildVersion",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "locale",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "subscriptionPlan",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "stats",
-          "typeRef": {
-            "kind": "named",
-            "name": "RenderStats"
-          },
-          "optional": false
-        },
-        {
-          "name": "eventId",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": true
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsStoredEnvelope",
-      "fields": [
-        {
-          "name": "id",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "envelopeJson",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "SendHttpContext",
-      "fields": [
-        {
-          "name": "url",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "method",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "timeoutMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        },
-        {
-          "name": "headers",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "HttpHeader"
-            }
-          },
-          "optional": false
-        },
-        {
-          "name": "body",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "HttpHeader",
-      "fields": [
-        {
-          "name": "name",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "value",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxStartInput",
-      "fields": [
-        {
-          "name": "config",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxConfig"
-          },
-          "optional": false
-        },
-        {
-          "name": "isDeliveryEnabled",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        },
-        {
-          "name": "deliveryGeneration",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxEnqueueStartInput",
-      "fields": [
-        {
-          "name": "config",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxConfig"
-          },
-          "optional": false
-        },
-        {
-          "name": "renderPayload",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsRenderPayloadInput"
-          },
-          "optional": false
-        },
-        {
-          "name": "isDeliveryEnabled",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        },
-        {
-          "name": "deliveryGeneration",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxDeliveryStateInput",
-      "fields": [
-        {
-          "name": "isDeliveryEnabled",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        },
-        {
-          "name": "deliveryGeneration",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxResumeInput",
-      "fields": [
-        {
-          "name": "stepToken",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "results",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "UsageAnalyticsOutboxCommandResult"
-            }
-          },
-          "optional": false
-        },
-        {
-          "name": "isDeliveryEnabled",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        },
-        {
-          "name": "deliveryGeneration",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxStep",
-      "fields": [
-        {
-          "name": "stepToken",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": true
-        },
-        {
-          "name": "commands",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "UsageAnalyticsOutboxCommand"
-            }
-          },
-          "optional": false
-        },
-        {
-          "name": "nextDrainDelayMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": true
-        },
-        {
-          "name": "isComplete",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxCommand",
-      "fields": [
-        {
-          "name": "id",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "kind",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxCommandKind"
-          },
-          "optional": false
-        },
-        {
-          "name": "envelopeId",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": true
-        },
-        {
-          "name": "envelopeJson",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": true
-        },
-        {
-          "name": "httpContext",
-          "typeRef": {
-            "kind": "named",
-            "name": "SendHttpContext"
-          },
-          "optional": true
-        }
-      ]
-    },
-    {
-      "name": "UsageAnalyticsOutboxCommandResult",
-      "fields": [
-        {
-          "name": "commandId",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "succeeded",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "boolean"
-          },
-          "optional": false
-        },
-        {
-          "name": "storedEnvelopes",
-          "typeRef": {
-            "kind": "array",
-            "item": {
-              "kind": "named",
-              "name": "UsageAnalyticsStoredEnvelope"
-            }
-          },
-          "optional": false
-        },
-        {
-          "name": "statusCode",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": true
         }
       ]
     },
@@ -2786,21 +2201,13 @@
           "optional": false
         },
         {
-          "name": "policyDiagnostics",
+          "name": "diagnostics",
           "typeRef": {
             "kind": "array",
             "item": {
               "kind": "named",
               "name": "RenderDiagnostic"
             }
-          },
-          "optional": false
-        },
-        {
-          "name": "policyStats",
-          "typeRef": {
-            "kind": "named",
-            "name": "RenderStats"
           },
           "optional": false
         }
@@ -2842,21 +2249,13 @@
           "optional": false
         },
         {
-          "name": "policyDiagnostics",
+          "name": "diagnostics",
           "typeRef": {
             "kind": "array",
             "item": {
               "kind": "named",
               "name": "RenderDiagnostic"
             }
-          },
-          "optional": false
-        },
-        {
-          "name": "policyStats",
-          "typeRef": {
-            "kind": "named",
-            "name": "RenderStats"
           },
           "optional": false
         }
@@ -2898,21 +2297,13 @@
           "optional": false
         },
         {
-          "name": "policyDiagnostics",
+          "name": "diagnostics",
           "typeRef": {
             "kind": "array",
             "item": {
               "kind": "named",
               "name": "RenderDiagnostic"
             }
-          },
-          "optional": false
-        },
-        {
-          "name": "policyStats",
-          "typeRef": {
-            "kind": "named",
-            "name": "RenderStats"
           },
           "optional": false
         }
@@ -3100,95 +2491,6 @@
       "returns": {
         "kind": "named",
         "name": "ExportHtmlOutput"
-      },
-      "asyncResult": true
-    },
-    {
-      "name": "usageAnalyticsOutboxStartEnqueue",
-      "params": [
-        {
-          "name": "input",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxEnqueueStartInput"
-          }
-        },
-        {
-          "name": "nowMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        }
-      ],
-      "returns": {
-        "kind": "named",
-        "name": "UsageAnalyticsOutboxStep"
-      },
-      "asyncResult": true
-    },
-    {
-      "name": "usageAnalyticsOutboxStartDrain",
-      "params": [
-        {
-          "name": "input",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxStartInput"
-          }
-        },
-        {
-          "name": "nowMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        }
-      ],
-      "returns": {
-        "kind": "named",
-        "name": "UsageAnalyticsOutboxStep"
-      },
-      "asyncResult": true
-    },
-    {
-      "name": "usageAnalyticsOutboxStartDeliveryStateChange",
-      "params": [
-        {
-          "name": "input",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxDeliveryStateInput"
-          }
-        }
-      ],
-      "returns": {
-        "kind": "named",
-        "name": "UsageAnalyticsOutboxStep"
-      },
-      "asyncResult": true
-    },
-    {
-      "name": "usageAnalyticsOutboxResume",
-      "params": [
-        {
-          "name": "input",
-          "typeRef": {
-            "kind": "named",
-            "name": "UsageAnalyticsOutboxResumeInput"
-          }
-        },
-        {
-          "name": "nowMs",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          }
-        }
-      ],
-      "returns": {
-        "kind": "named",
-        "name": "UsageAnalyticsOutboxStep"
       },
       "asyncResult": true
     }

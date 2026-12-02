@@ -12,8 +12,7 @@ pub(crate) fn invalid_prepared_markdown_layout(
         version: PREPARED_MARKDOWN_LAYOUT_VERSION,
         input: RenderInput::default(),
         text_measurements: TextMeasurementBatch::default(),
-        policy_diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
-        policy_stats: RenderStats::default(),
+        diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
     }
 }
 
@@ -28,8 +27,7 @@ pub(crate) fn invalid_typed_prepared_markdown_patch(
         previous_snapshot,
         input,
         text_measurements: TextMeasurementBatch::default(),
-        policy_diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
-        policy_stats: RenderStats::default(),
+        diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
     }
 }
 
@@ -44,8 +42,7 @@ pub(crate) fn invalid_typed_prepared_html_export(
         input,
         options,
         text_measurements: TextMeasurementBatch::default(),
-        policy_diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
-        policy_stats: RenderStats::default(),
+        diagnostics: vec![bridge_diagnostic(Severity::Error, code, message)],
     }
 }
 

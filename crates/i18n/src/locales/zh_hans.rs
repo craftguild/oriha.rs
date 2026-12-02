@@ -1,6 +1,6 @@
 use crate::{
     ColorSchemeMessages, CoreMessages, FontMessages, LocaleMessages, LocaleOptionMessages,
-    LockedReasonMessages, PlanMessages, SettingsMessages, TableBorderStyleMessages,
+    SettingsMessages, TableBorderStyleMessages,
 };
 
 use super::SYNTAX_THEME_NAMES;
@@ -24,12 +24,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             zh_hans: "简体中文",
             zh_hant: "繁体中文",
         },
-        plan: PlanMessages {
-            free_label: "免费",
-            free_description: "核心 Markdown 和 GFM",
-            premium_label: "高级版",
-            premium_description: "提示块、图表、数学公式、语法主题和字体",
-        },
         color_scheme: ColorSchemeMessages {
             light_label: "浅色",
             dark_label: "深色",
@@ -47,14 +41,6 @@ pub(crate) const MESSAGES: LocaleMessages = LocaleMessages {
             all: "全部边框",
             vertical: "仅纵向",
             horizontal: "仅横向",
-        },
-        locked_reason: LockedReasonMessages {
-            syntax_theme: "自定义语法主题需要高级版。",
-            heading_font: "自定义标题字体需要高级版。",
-            body_font: "自定义正文字体需要高级版。",
-            code_font: "自定义代码字体需要高级版。",
-            callouts: "提示块需要高级版。",
-            diagrams_and_math: "PlantUML、Mermaid 和数学公式渲染需要高级版。",
         },
     },
 };

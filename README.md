@@ -17,6 +17,9 @@ A local `oriha` command provides the same parsing and rendering workflows.
 > Our team uses it in internal production systems to refine its design and implementation, but it may not meet your requirements.
 > Please keep these limitations in mind when using it.
 
+The upcoming 0.3.0 contract removes subscription policy, implicit branding and telemetry delivery from Oriha.
+See the [breaking migration guide](docs/guides/rendering-only-0.3.md) before upgrading a native application.
+
 ## Quick start
 
 Release binaries are available for Linux x86_64 GNU and macOS arm64 from

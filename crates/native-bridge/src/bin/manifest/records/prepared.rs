@@ -18,8 +18,7 @@ pub(super) fn records() -> Vec<RecordSpec> {
                 field("version", primitive("number"), false),
                 field("input", named("BridgeRenderInput"), false),
                 field("textMeasurements", named("TextMeasurementBatch"), false),
-                field("policyDiagnostics", array(named("RenderDiagnostic")), false),
-                field("policyStats", named("RenderStats"), false),
+                field("diagnostics", array(named("RenderDiagnostic")), false),
             ],
         ),
         record(
@@ -30,8 +29,7 @@ pub(super) fn records() -> Vec<RecordSpec> {
                 field("previousSnapshot", named("RenderSnapshot"), true),
                 field("input", named("BridgeRenderInput"), false),
                 field("textMeasurements", named("TextMeasurementBatch"), false),
-                field("policyDiagnostics", array(named("RenderDiagnostic")), false),
-                field("policyStats", named("RenderStats"), false),
+                field("diagnostics", array(named("RenderDiagnostic")), false),
             ],
         ),
         record(
@@ -42,8 +40,7 @@ pub(super) fn records() -> Vec<RecordSpec> {
                 field("input", named("BridgeRenderInput"), false),
                 field("options", named("HtmlExportOptions"), false),
                 field("textMeasurements", named("TextMeasurementBatch"), false),
-                field("policyDiagnostics", array(named("RenderDiagnostic")), false),
-                field("policyStats", named("RenderStats"), false),
+                field("diagnostics", array(named("RenderDiagnostic")), false),
             ],
         ),
     ]

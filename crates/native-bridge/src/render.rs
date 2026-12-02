@@ -8,8 +8,7 @@ use crate::diagnostics::{
     invalid_render_output, invalid_render_patch_output, invalid_typed_prepared_html_export,
     invalid_typed_prepared_markdown_patch, merged_diagnostics,
 };
-use crate::plan_policy::{apply_plan_policy, input_to_core, BridgeInput};
-use crate::stats::merge_render_stats;
+use crate::render_input::input_to_core;
 use crate::types::*;
 use crate::{
     PREPARED_HTML_EXPORT_VERSION, PREPARED_MARKDOWN_LAYOUT_VERSION, PREPARED_MARKDOWN_PATCH_VERSION,
@@ -43,12 +42,8 @@ fn prepare_markdown_patch_inner(
     previous_snapshot: Option<RenderSnapshot>,
     input: RenderInput,
 ) -> PreparedMarkdownPatch {
-    let BridgeInput {
-        input,
-        core_input,
-        mut diagnostics,
-        stats,
-    } = apply_plan_policy(input);
+    let core_input = input_to_core(input.clone());
+    let mut diagnostics = Vec::new();
     let prepared = oriha_core::prepare_markdown_patch(oriha_core::RenderPatchInput {
         previous_snapshot: previous_snapshot.clone().map(Into::into),
         input: core_input,
@@ -60,8 +55,7 @@ fn prepare_markdown_patch_inner(
         previous_snapshot,
         input,
         text_measurements: prepared.text_measurements.into(),
-        policy_diagnostics: diagnostics,
-        policy_stats: stats,
+        diagnostics,
     }
 }
 
@@ -88,8 +82,14 @@ fn render_prepared_markdown_patch_inner(
     prepared: PreparedMarkdownPatch,
     text_metrics: TextMeasurementResults,
 ) -> RenderPatchOutput {
+    if prepared.version != PREPARED_MARKDOWN_PATCH_VERSION {
+        return invalid_render_patch_output(
+            "prepared.unsupported_version",
+            format!("PreparedMarkdownPatch version {} is unsupported; expected {}. Prepare again from Markdown.", prepared.version, PREPARED_MARKDOWN_PATCH_VERSION), RenderPatchFallbackReason::InvalidInput,
+        );
+    }
     if let Some(diagnostic) = prepared
-        .policy_diagnostics
+        .diagnostics
         .iter()
         .find(|diagnostic| matches!(diagnostic.severity, Severity::Error))
     {
@@ -100,8 +100,7 @@ fn render_prepared_markdown_patch_inner(
         );
     }
 
-    let policy_diagnostics = prepared.policy_diagnostics;
-    let policy_stats = prepared.policy_stats;
+    let diagnostics = prepared.diagnostics;
     let core_prepared = oriha_core::PreparedMarkdownPatch {
         version: prepared.version,
         previous_snapshot: prepared.previous_snapshot.map(Into::into),
@@ -114,8 +113,7 @@ fn render_prepared_markdown_patch_inner(
         oriha_core::TextMeasurementResults::from(text_metrics),
     )
     .into();
-    merge_render_stats(&mut output.output.stats, policy_stats);
-    output.output = add_bridge_diagnostics(output.output, policy_diagnostics);
+    output.output = add_bridge_diagnostics(output.output, diagnostics);
     output
 }
 
@@ -244,12 +242,8 @@ pub fn prepare_markdown_layout_json(input_json: String) -> String {
 }
 
 fn prepare_markdown_layout_inner(input: RenderInput) -> PreparedMarkdownLayout {
-    let BridgeInput {
-        input,
-        core_input,
-        mut diagnostics,
-        stats,
-    } = apply_plan_policy(input);
+    let core_input = input_to_core(input.clone());
+    let mut diagnostics = Vec::new();
     let prepared = oriha_core::prepare_markdown_layout(core_input);
     diagnostics.extend(prepared.diagnostics.into_iter().map(RenderDiagnostic::from));
 
@@ -257,8 +251,7 @@ fn prepare_markdown_layout_inner(input: RenderInput) -> PreparedMarkdownLayout {
         version: PREPARED_MARKDOWN_LAYOUT_VERSION,
         input,
         text_measurements: prepared.text_measurements.into(),
-        policy_diagnostics: diagnostics,
-        policy_stats: stats,
+        diagnostics,
     }
 }
 
@@ -298,19 +291,24 @@ fn render_prepared_markdown_inner(
     prepared: PreparedMarkdownLayout,
     text_metrics: TextMeasurementResults,
 ) -> RenderOutput {
+    if prepared.version != PREPARED_MARKDOWN_LAYOUT_VERSION {
+        return invalid_render_output(
+            "prepared.unsupported_version",
+            format!("PreparedMarkdownLayout version {} is unsupported; expected {}. Prepare again from Markdown.", prepared.version, PREPARED_MARKDOWN_LAYOUT_VERSION),
+        );
+    }
     let core_prepared = oriha_core::PreparedMarkdownLayout {
         version: prepared.version,
         input: input_to_core(prepared.input),
         text_measurements: prepared.text_measurements.into(),
         diagnostics: Vec::new(),
     };
-    let mut output: RenderOutput = oriha_core::render_prepared_markdown(
+    let output: RenderOutput = oriha_core::render_prepared_markdown(
         core_prepared,
         oriha_core::TextMeasurementResults::from(text_metrics),
     )
     .into();
-    merge_render_stats(&mut output.stats, prepared.policy_stats);
-    add_bridge_diagnostics(output, prepared.policy_diagnostics)
+    add_bridge_diagnostics(output, prepared.diagnostics)
 }
 
 #[uniffi::export]
