@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "group": "oriha",
+  "config_hash": "9c900a2cc5c2a9a8860c411ce9cc142d52fd7e3a3efe9699b7c790de18a5412b",
+  "head": "03e1c5e6c3f669c69e0ef17913e374f90d269a6b",
+  "base": "v0.2.0",
+  "current": "0.2.0",
+  "next": "0.3.0",
+  "tag": "v0.3.0",
+  "bump": "minor",
+  "mode": "normal",
+  "prepared": false,
+  "receipt_path": "docs/releases/v0.3.0.json",
+  "notes": "# v0.3.0\n\nGroup: `oriha`\n\nCompare: `v0.2.0` → `03e1c5e6c3f669c69e0ef17913e374f90d269a6b`\n\n## Changes\n\n- feat(font-registry): migrate to VPS and refresh multilingual fonts (8cfdfa2d8084969ba8fe76a6f300904e601aa508)\n- docs(expo): use oriha.rs meets Expo heading (9d45c23fcfcfb688f35ef22f5fb292f56d9842da)\n- feat!: make Oriha a rendering-only library (e40ef05ed35e76be40a5ade1ed7b1d12781d7f6c)\n- docs(release): describe the current rendering-only scope (e6628027028f97954991563056f845169b082e5c)\n- docs: prepare the 0.3.0 upgrade guidance (44b2f99eadacf7268bc123cd797f7ec762963958)\n- docs: align the root README with the 0.3.0 release (03e1c5e6c3f669c69e0ef17913e374f90d269a6b)\n\n## Breaking changes\n\n- remove Plan, public analytics APIs, locked-feature statistics, legacy mode/exportOptions inputs, and implicit watermarks. RenderStats uses schema 2; native clients require matching regenerated bindings and a rebuild. (e40ef05ed35e76be40a5ade1ed7b1d12781d7f6c)\n",
+  "changes": [
+    {
+      "path": "Cargo.toml",
+      "before": "1120f5586cbb06b8cc566a85f2c937ca10055b5a3cbadd565c60f51b9aac1f3f",
+      "after": "405b8b2d418a0b2b07a74c76c8d6b921d026d312fcc31c9c20f70e608207c19a"
+    },
+    {
+      "path": "Cargo.lock",
+      "before": "c2e639447c38b5e2d752b1351dfdb4648b5778affecb0949986f6d95032517bd",
+      "after": "f43c0e44bf7a5741353d815c82095ee0571294977ddb4c9cef8853bce9ed95a2"
+    },
+    {
+      "path": "packages/expo-oriha/package.json",
+      "before": "3342a9a2919e82dd6ce20e1dbb2a3eaec8e848b2540a8d71ee859d7b187a16ad",
+      "after": "a6897a900fa385f05051bdcab8bc96fc02d0edb00109f58ca9974e613b52ee78"
+    },
+    {
+      "path": "packages/expo-oriha/package-lock.json",
+      "before": "6a6b4ff62b2fd4adfca102b3e8b047da95200350af57c2e98560e53401cc0018",
+      "after": "7cdb5141c0995ad839fa1265d65fcffcdb62c27f652f12859522f9f51c093631"
+    },
+    {
+      "path": "docs/releases/v0.3.0.md",
+      "before": null,
+      "after": "216daecbd4f3523ac8c2ecf9bed491ed1a93607f7bc8842f9799e0874467ed5e"
+    }
+  ]
+}
