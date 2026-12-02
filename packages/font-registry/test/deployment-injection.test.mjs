@@ -15,7 +15,7 @@ for (const quote of ["'", '"']) {
       const original = `const manifest = deserializeManifest((${marker}));\nexport { manifest };\n`;
       writeFileSync(join(root, "snapshots/entry"), original);
       const parts = [{ outputs: { "dist/server/entry.mjs": { snapshot: "snapshots/entry", inputs: {} } }, inputs: {}, virtual: {} }];
-      const value = JSON.stringify({ adapterName: "@astrojs/vercel", routes: [] });
+      const value = JSON.stringify({ adapterName: "@astrojs/node", routes: [] });
       const actual = original.replace(marker, value);
       const result = injectedChunk(root, "_functions/entry.mjs", Buffer.from(actual), parts, digest);
       assert.equal(result.length, 1);

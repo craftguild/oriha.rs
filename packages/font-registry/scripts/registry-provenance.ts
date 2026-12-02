@@ -8,7 +8,8 @@ type LicenseRecord = {
 };
 type AssetRecord = { source: string; url: string; sha256: string; size: number };
 type FamilyRecord = {
-  id: string; cssSource: string; cssFile: string; cssSha256: string; files: AssetRecord[];
+  id: string; cssSource?: string; cssFile?: string; cssSha256?: string;
+  sourceFile?: string; sourceSha256?: string; version?: string; files: AssetRecord[];
   license: LicenseRecord & { url: string };
 };
 
@@ -18,12 +19,22 @@ export class RegistryProvenance {
   constructor(private packageRoot: string, private destination: string, private configSha256: string) {}
 
   async retain(id: string, family: string, cssSource: string, css: string, files: AssetRecord[]): Promise<void> {
+    const retained = await this.retainLicense(id, family);
+    const cssFile = `sources/${id}.css`;
+    await mkdir(path.join(this.destination, "sources"), { recursive: true });
+    await writeFile(path.join(this.destination, cssFile), css);
+    this.families.push({
+      id, cssSource, cssFile, cssSha256: digest(Buffer.from(css)), files,
+      license: retained,
+    });
+  }
+
+  private async retainLicense(id: string, family: string): Promise<LicenseRecord & { url: string }> {
     const manifest: { revision: string; fonts: LicenseRecord[] } = JSON.parse(
       await readFile(path.join(this.packageRoot, "licenses/manifest.json"), "utf8"),
     );
     const record = manifest.fonts.find((record) => record.id === id && record.family === family);
-    if (!record || !/^[0-9a-f]{40}$/.test(manifest.revision) ||
-        !record.source.startsWith(`https://raw.githubusercontent.com/google/fonts/${manifest.revision}/`)) {
+    if (!record) {
       throw new Error(`Missing pinned upstream license: ${id}`);
     }
     const absolute = path.resolve(this.packageRoot, record.file);
@@ -35,20 +46,23 @@ export class RegistryProvenance {
     const url = `fonts/${id}/${path.basename(record.file)}`;
     await mkdir(path.dirname(path.join(this.destination, url)), { recursive: true });
     await writeFile(path.join(this.destination, url), bytes);
-    const cssFile = `sources/${id}.css`;
+    return { ...record, url };
+  }
+
+  async retainRelease(id: string, family: string, evidence: { version: string }, files: AssetRecord[]): Promise<void> {
+    const license = await this.retainLicense(id, family);
+    const sourceFile = `sources/${id}.json`;
     await mkdir(path.join(this.destination, "sources"), { recursive: true });
-    await writeFile(path.join(this.destination, cssFile), css);
-    this.families.push({
-      id, cssSource, cssFile, cssSha256: digest(Buffer.from(css)), files,
-      license: { ...record, url },
-    });
+    const bytes = Buffer.from(JSON.stringify(evidence, null, 2) + "\n");
+    await writeFile(path.join(this.destination, sourceFile), bytes);
+    this.families.push({ id, version: evidence.version, sourceFile, sourceSha256: digest(bytes), files, license });
   }
 
   async finish(): Promise<void> {
     await writeFile(path.join(this.destination, "provenance.json"), JSON.stringify({
       schemaVersion: 1,
       configSha256: this.configSha256,
-      scope: "Actual Google Fonts CSS2 downloads and retained pinned upstream license text. CDN byte identity is recorded independently of the source license revision.",
+      scope: "Actual Google Fonts CSS2 downloads and pinned Sarasa release conversions with retained upstream license text. Downloaded and converted byte identities are recorded independently of license revisions.",
       fonts: this.families,
     }, null, 2) + "\n");
   }

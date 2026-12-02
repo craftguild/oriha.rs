@@ -1,0 +1,21 @@
+schema_version = 1
+
+[[apps]]
+name = "font-registry"
+script = "/usr/local/bin/node"
+interpreter = "none"
+args = ["dist/server/entry.mjs"]
+cwd = "."
+exec_mode = "fork"
+instances = 1
+autorestart = true
+min_uptime = "10s"
+max_restarts = 10
+restart_delay = "2s"
+kill_timeout = "15s"
+
+[apps.env]
+NODE_ENV = "production"
+HOST = "127.0.0.1"
+PORT = "8086"
+FONT_REGISTRY_ROOT = "dist/generated"

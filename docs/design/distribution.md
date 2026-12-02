@@ -76,14 +76,11 @@ Distinguish their declared requirements from code actually included by the
 bundler. A library cannot assert the consumer's eventual peer versions. Font
 registry fixtures are test assets and must never stand in for production fonts.
 
-The registry deployment uses actual final Vercel files, including traced runtime
-modules, copied assets and Astro's late JSON-manifest insertion. Verify that
+The registry deployment uses the actual standalone Node output, with runtime dependencies bundled into emitted modules and production fonts copied into `dist/generated`. Verify that
 insertion changes only the known JSON placeholder; arbitrary chunk changes fail.
 Retain per-family CSS, source URLs, byte hashes and original license text, plus
 notices for actual runtime packages. Reuse cached production fonts only after
-configuration and complete inventory/hash verification. The registry has no image
-transformation feature, so it explicitly selects Astro's no-op image service to
-avoid shipping an unused host-specific libvips binary.
+configuration and complete inventory/hash verification. The registry has no image transformation feature, so it explicitly selects Astro's no-op image service to avoid shipping an unused host-specific libvips binary.
 
 ## Stable native interface
 

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { prepareSarasa } from "./sarasa-assets.js";
 import { RegistryProvenance } from "./registry-provenance.js";
 import type {
   FontRegistryConfig,
@@ -47,9 +48,11 @@ async function main(): Promise<void> {
   const provenance = args.cssFixtureDir || args.fontFixtureDir
     ? null : new RegistryProvenance(PACKAGE_ROOT, distDir, createHash("sha256").update(configBytes).digest("hex"));
   for (const font of config.fonts) {
-    const cssUrl = makeCss2Url(config, font);
-    const css = await loadCss(font, cssUrl, args.cssFixtureDir);
-    const faces = parseFontFaces(css);
+    const sarasa = font.source.provider === "sarasa-release"
+      ? await prepareSarasa(PACKAGE_ROOT, font.source) : null;
+    const cssUrl = sarasa ? "" : makeCss2Url(config, font);
+    const css = sarasa ? "" : await loadCss(font, cssUrl, args.cssFixtureDir);
+    const faces = sarasa?.faces ?? parseFontFaces(css);
 
     if (faces.length === 0) {
       throw new Error(`No @font-face blocks found for ${font.id}.`);
@@ -57,9 +60,15 @@ async function main(): Promise<void> {
 
     const files = [];
     const sourceFiles = [];
+    const payloads: Buffer[] = [];
+    for (let offset = 0; offset < faces.length; offset += 6) {
+      payloads.push(...await Promise.all(faces.slice(offset, offset + 6).map((face) =>
+        loadFontPayload(sarasa ? face.url : resolveSourceUrl(face.url, cssUrl, font, args)),
+      )));
+    }
     for (const [index, face] of faces.entries()) {
-      const sourceUrl = resolveSourceUrl(face.url, cssUrl, font, args);
-      const payload = await loadFontPayload(sourceUrl);
+      const sourceUrl = sarasa ? face.url : resolveSourceUrl(face.url, cssUrl, font, args);
+      const payload = payloads[index];
       const sha256 = createHash("sha256").update(payload).digest("hex");
       const filename = outputFilename(sourceUrl, index, sha256);
       const relativeUrl = `fonts/${font.id}/${filename}`;
@@ -67,7 +76,7 @@ async function main(): Promise<void> {
 
       await mkdir(path.dirname(outputPath), { recursive: true });
       await writeFile(outputPath, payload);
-      sourceFiles.push({ source: sourceUrl, url: relativeUrl, sha256, size: payload.byteLength });
+      sourceFiles.push({ source: sarasa?.sources[index] ?? sourceUrl, url: relativeUrl, sha256, size: payload.byteLength });
 
       files.push({
         url: relativeUrl,
@@ -80,17 +89,19 @@ async function main(): Promise<void> {
       });
     }
 
-    await provenance?.retain(font.id, font.family, cssUrl, css, sourceFiles);
+    if (sarasa) await provenance?.retainRelease(font.id, font.family, sarasa.evidence, sourceFiles);
+    else await provenance?.retain(font.id, font.family, cssUrl, css, sourceFiles);
+    console.log(`Prepared ${font.id}: ${files.length} font files`);
 
     fonts.push({
       id: font.id,
       label: font.label,
       family: font.family,
       kinds: font.kinds,
-      version: String(config.version),
+      version: font.source.provider === "sarasa-release" ? font.source.version : String(config.version),
       fontFamilySpec: {
         family: quoteFontFamily(font.family),
-        fallbacks: fallbackFamiliesForKinds(font.kinds),
+        fallbacks: [font.genericFamily],
       },
       files,
     });
@@ -162,8 +173,8 @@ function validateConfig(config: unknown): asserts config is FontRegistryConfig {
     throw new Error("registry source must be an object.");
   }
 
-  if (config.source?.provider !== "google-fonts-css2") {
-    throw new Error("registry source.provider must be google-fonts-css2.");
+  if (config.source?.provider !== "curated-font-registry") {
+    throw new Error("registry source.provider must be curated-font-registry.");
   }
 
   if (typeof config.source.baseUrl !== "string") {
@@ -200,9 +211,13 @@ function validateConfig(config: unknown): asserts config is FontRegistryConfig {
       typeof font.id !== "string" ||
       typeof font.label !== "string" ||
       typeof font.family !== "string" ||
-      typeof font.source.css2Family !== "string"
+      (font.source.provider !== "sarasa-release" && typeof font.source.css2Family !== "string")
     ) {
       throw new Error(`Invalid font entry ${font.id ?? "(missing id)"}.`);
+    }
+
+    if (!["sans-serif", "serif", "monospace"].includes(String(font.genericFamily))) {
+      throw new Error(`Font ${font.id} must declare a valid genericFamily.`);
     }
 
     if (seen.has(font.id)) {
@@ -227,6 +242,7 @@ function validateConfig(config: unknown): asserts config is FontRegistryConfig {
 
 function makeCss2Url(config: FontRegistryConfig, font: FontRegistryConfigFont): string {
   const baseUrl = new URL(config.source.baseUrl);
+  if (!("css2Family" in font.source)) throw new Error("Font does not have a CSS2 source");
   const family = font.source.css2Family;
   const display = encodeURIComponent(config.source.display ?? "swap");
 
@@ -350,10 +366,6 @@ function escapeRegExp(value: string): string {
 
 function quoteFontFamily(family: string): string {
   return `"${String(family).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-}
-
-function fallbackFamiliesForKinds(kinds: readonly FontRegistryFontKind[]): string[] {
-  return kinds.includes("code") ? ["monospace"] : ["sans-serif"];
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

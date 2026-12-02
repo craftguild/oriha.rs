@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-const GENERATED_ROOT = path.resolve(process.cwd(), "generated");
+const GENERATED_ROOT = path.resolve(process.env.FONT_REGISTRY_ROOT ?? "generated");
 const FONT_ROOT = path.join(GENERATED_ROOT, "fonts");
 
 export async function GET({ params }: { params: { path?: string } }): Promise<Response> {

@@ -1,67 +1,81 @@
-# Font Registry
+<h1 align="center">Font Registry</h1>
 
-This private package builds the optional font installer registry for Oriha. It
-serves a human-readable index, registry JSON and the exact downloaded font files
-from a separate Astro/Vercel deployment. It is not part of the Expo npm payload.
+A reading-oriented font catalog for explicit local installation in Oriha and markup.
+The standalone Astro/Node service serves a human-readable catalog, registry metadata, font files and retained licenses at `https://font-registry.progressiveworks.co`.
+It is distributed separately from the Expo npm package.
 
 ## Quick start
 
-With the build requirements installed, generate local fixture output:
+Use Node.js 24.11 or later and npm, then run these commands in this directory:
 
 ```sh
 npm ci --ignore-scripts
 npm run test:fixtures
 ```
 
-The result is `.tmp/fixture-dist/index.json` with local fake font bytes. Fixtures
-are test assets, and are never accepted as production deployment evidence.
+This writes `.tmp/fixture-dist/index.json` with local fixture bytes.
+Fixtures are never accepted as production assets.
 
 ## System requirements
 
-The generated Vercel deployment selects Node.js 24 in its function configuration.
-Runtime serves already generated assets and needs no Google Fonts connection.
-Local app rendering uses installed fonts; registry access is only for explicit
-user-selected downloads. No document content is sent to a font provider.
+Production needs Node.js 24.11 or later and the prepared `dist` directory.
+The copied deployment runs without the source checkout or `node_modules`.
+Runtime requests need no connection to Google Fonts or GitHub.
+No document content is sent to font providers.
 
 ## Build requirements
 
-Use Node 24+, the committed npm lockfile and network access for initial production
-font downloads. The complete repository also uses the pinned Rust standards tool
-for SBOM validation. From the repository root, `make build-font-registry` builds
-the actual Vercel output and its independently sealed SBOM.
-Use `make acceptance-font-registry` to exercise that generated handler locally.
+Production asset generation needs network access and the `7z` command for selected members of official Sarasa release archives.
+`SEVEN_ZIP` can select an explicit 7-Zip executable.
+The locked `wawoff2` dependency converts the selected TTF files to WOFF2.
+Existing generated assets can be reused after their configuration, licenses, inventory and hashes are verified.
 
-`registry.config.json` owns the configured families/styles. The initial build
-fetches Google Fonts CSS2 and the referenced WOFF2 files without `text=` or
-per-document subsetting. Rebuild downloads explicitly with
-`npm run build:registry:server` when changing that configuration or refreshing
-upstream assets. Matching retained production assets can be reused after their
-configuration, inventory and content hashes are verified.
+From the repository root:
+
+```sh
+npm ci --prefix packages/font-registry --ignore-scripts
+npm run build:registry:server --prefix packages/font-registry
+make build-font-registry
+make acceptance-font-registry
+```
+
+The fixed Craftguild engine seals the actual Node output and its independent SBOM.
+The build bundles runtime dependencies, copies verified assets to `dist/generated` and retains licenses and runtime notices.
+See [VPS deployment](deployment.md) for pm9 and Cloudflare configuration.
 
 ## Usage
 
-- `/` is the human-readable index.
-- `/index.json` serves registry metadata.
-- `/fonts/...` serves downloaded assets and retained family license files.
-- `generated/provenance.json` records source URLs, CSS/font hashes and upstream
-  license associations; `licenses/manifest.json` pins the original license texts.
+- `/` lists the catalog and its font sources.
+- `/index.json` serves the catalog with public CORS and a five-minute cache policy.
+- `/fonts/...` serves font and license files with public CORS and immutable cache headers.
 
-`npm run font:add -- --url https://fonts.google.com/specimen/Source+Sans+3 --kind body`
-adds a configured family. Retain and pin its upstream license before a production
-build. Valid kinds are `heading`, `body` and `code`.
+`registry.config.json` owns the families, styles and explicit generic fallback class.
+The [catalog guide](catalog.md) explains the reading and language choices.
+Catalog version 2 replaces decorative/display choices with 27 families: 10 sans-serif, 8 serif and 9 monospace families.
+Japanese, Simplified Chinese, Traditional Chinese and Korean each have dedicated Noto Sans, Noto Serif and Sarasa Mono variants.
+IBM Plex, M PLUS and JetBrains families remain available.
 
-Application access logs contain request method/path/status/duration and selected
-request/cache metadata, without application-level IP logging. The registry must
-not inspect document content. Astro image transformation is explicitly disabled:
-this site serves fonts and does not ship host-specific libvips binaries.
+To add a Google Fonts family:
+
+```sh
+npm run font:add -- --url https://fonts.google.com/specimen/Source+Serif+4 --kind body --generic-family serif
+```
+
+Retain its original license and pin its source before regenerating assets.
+Sarasa families use pinned official release URLs, archive SHA-256 values and exact selected TTF members.
+`generated/provenance.json` records CSS or archive/conversion evidence, final font hashes and license associations.
+`licenses/manifest.json` pins the original upstream license text.
+
+Application logs contain method, path, status, duration, user agent, referer, response length and cache policy.
+The application does not log IP addresses or inspect document content.
 
 ## Known limitations
 
-Google Fonts CSS/CDN responses can change. The deployment records the bytes
-actually fetched; a CSS hash is not a claim about an upstream font release number.
-Local builds do not prove deployed Vercel behavior. Publication and deployment
-remain separate owner operations. See the root distribution and verification
-contracts for SBOM boundaries.
+- Updating the service does not update an installed app's registry URL; the app must receive a compatible update or a new binary.
+- Old Vercel URLs and removed font families have no compatibility path.
+- CJK families are large; downloads happen only when the user selects a font.
+- Glyph coverage and regional forms differ by family; select the matching JP, SC, TC or KR/K variant.
+- This migration does not publish the Expo npm package.
 
 ## Community
 
@@ -70,5 +84,4 @@ Report ordinary issues in [Oriha](https://github.com/craftguild/oriha.rs/issues)
 ## License
 
 First-party code is [MIT](../../LICENSE-MIT) OR [Apache-2.0](../../LICENSE-APACHE).
-Each downloaded font retains its own license from [licenses/manifest.json](licenses/manifest.json).
-The actual deployment also retains notices for evidenced runtime packages.
+Each font retains its original OFL-1.1 terms in [licenses/manifest.json](licenses/manifest.json).

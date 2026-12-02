@@ -21,7 +21,7 @@ The entry selects standards engine v0.6.2 at complete public HTTPS revision `be6
 | `make test` | Rust workspace, Expo unit tests and font fixtures |
 | `make check` | Common quality, source roles/size, generated reproduction, dependency/publication policies, all language gates and product checks |
 | `make acceptance` | Copied-binary offline behavior and owned staged installation |
-| `make acceptance-font-registry` | Actual previously built Vercel handler, registry/font/license bytes and HTTP headers on an owned loopback port |
+| `make acceptance-font-registry` | Actual previously built standalone Node deployment, registry/font/license bytes and HTTP headers on an owned loopback port |
 | `make release` | Common local version/note preparation; see the release guide |
 
 Rust outputs use `<target-dir>/<target-triple>/<profile>/<file>` for native and

@@ -41,7 +41,7 @@ const stats = [
           Font Registry
         </h1>
         <p class="mt-5 text-pretty text-base leading-7 text-stone-600">
-          Installable font packs available for explicit local download. Runtime preview and render
+          Reading-oriented Latin, Japanese, Simplified Chinese, Traditional Chinese and Korean font packs. Runtime preview and render
           flows should use installed local files only.
         </p>
       </header>
@@ -79,7 +79,7 @@ const stats = [
             <div class="grid grid-cols-[25%_25%_50%] border-b border-stone-200 bg-stone-100 text-xs font-semibold uppercase tracking-[0.14em] text-stone-600">
               <div class="px-4 py-3">Font</div>
               <div class="px-4 py-3">Kinds</div>
-              <div class="px-4 py-3">Google Fonts Source</div>
+              <div class="px-4 py-3">Source</div>
             </div>
             <div class="divide-y divide-stone-100">
               {
@@ -88,6 +88,7 @@ const stats = [
                     <div class="px-4 py-3">
                       <div class="font-medium text-slate-900">{font.label}</div>
                       <code class="mt-1 block text-xs text-stone-500">{font.id}</code>
+                      <span class="mt-1 block text-xs text-stone-500">{font.genericFamily}</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 px-4 py-3">
                       {font.kinds.map((kind) => (

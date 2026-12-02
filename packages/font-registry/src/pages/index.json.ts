@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
-const GENERATED_ROOT = path.resolve(process.cwd(), "generated");
+const GENERATED_ROOT = path.resolve(process.env.FONT_REGISTRY_ROOT ?? "generated");
 const REGISTRY_PATH = path.join(GENERATED_ROOT, "index.json");
 
 export async function GET(): Promise<Response> {

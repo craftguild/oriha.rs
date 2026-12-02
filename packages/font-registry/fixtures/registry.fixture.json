@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": {
-    "provider": "google-fonts-css2",
+    "provider": "curated-font-registry",
     "baseUrl": "https://fonts.googleapis.com/css2",
     "display": "swap",
     "policy": {
@@ -14,11 +14,15 @@
       "id": "fixture-sans",
       "label": "Fixture Sans",
       "family": "Fixture Sans",
-      "kinds": ["heading", "body"],
+      "kinds": [
+        "heading",
+        "body"
+      ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Fixture+Sans",
         "css2Family": "Fixture+Sans:wght@400"
-      }
+      },
+      "genericFamily": "sans-serif"
     }
   ]
 }

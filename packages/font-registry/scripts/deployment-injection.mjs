@@ -16,7 +16,7 @@ export function injectedChunk(root, name, bytes, parts, digest) {
       if (sections.length !== 2 || !actual.startsWith(sections[0]) || !actual.endsWith(sections[1])) continue;
       const replacement = actual.slice(sections[0].length, actual.length - sections[1].length);
       const manifest = JSON.parse(replacement);
-      if (manifest.adapterName !== "@astrojs/vercel" || !Array.isArray(manifest.routes)) {
+      if (manifest.adapterName !== "@astrojs/node" || !Array.isArray(manifest.routes)) {
         throw new Error("Unexpected injected Astro manifest");
       }
       const payload = Buffer.from(replacement);

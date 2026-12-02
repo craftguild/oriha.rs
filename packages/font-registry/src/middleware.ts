@@ -37,10 +37,6 @@ function logAccess(
     durationMs,
     userAgent: request.headers.get("user-agent"),
     referer: request.headers.get("referer"),
-    vercelId: request.headers.get("x-vercel-id"),
-    country: request.headers.get("x-vercel-ip-country"),
-    region: request.headers.get("x-vercel-ip-country-region"),
-    city: request.headers.get("x-vercel-ip-city"),
     contentLength: response?.headers.get("content-length"),
     cacheControl: response?.headers.get("cache-control"),
   };

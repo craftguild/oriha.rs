@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Build the deployment and map its actual emitted/copied bytes to their sources.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { digest, files, readJson, verifyAssets } from "./registry-assets.mjs";
@@ -16,18 +16,21 @@ if (!existsSync(join(root, "generated/provenance.json"))) {
 }
 const fonts = verifyAssets(root);
 rmSync(cache, { recursive: true, force: true });
-rmSync(join(root, ".vercel/output"), { recursive: true, force: true });
+rmSync(join(root, "dist"), { recursive: true, force: true });
 mkdirSync(cache, { recursive: true });
 execFileSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build"], { cwd: root, stdio: "inherit" });
+cpSync(join(root, "generated"), join(root, "dist/generated"), { recursive: true });
 
 const parts = files(join(cache, "parts")).map(readJson);
 const bundled = new Map();
 for (const part of parts) {
   for (const [name, output] of Object.entries(part.outputs)) {
-    // The adapter relocates/removes intermediate chunks. Select only hashes
-    // actually present in the final deployment below, including copied chunks.
+    // Accept only the known manifest insertion made after bundling.
+    // Final output hashes below describe the bytes actually deployed.
     if (existsSync(join(root, name)) && digest(readFileSync(join(root, name))) !== output.sha256) {
-      throw new Error(`Emitted bundle changed: ${name}`);
+      if (!injectedChunk(root, name, readFileSync(join(root, name)), parts, digest)) {
+        throw new Error(`Emitted bundle changed: ${name}`);
+      }
     }
     const evidence = { output, inputs: part.inputs, virtual: part.virtual };
     const previous = bundled.get(output.sha256);
@@ -40,7 +43,7 @@ const readInput = (name) => {
   metadata.inputs[name] = { bytes: bytes.length, sha256: digest(bytes) };
   return bytes;
 };
-for (const path of files(join(root, ".vercel/output"))) {
+for (const path of files(join(root, "dist"))) {
   const name = relative(root, path);
   const bytes = readFileSync(path);
   const sha256 = digest(bytes);
@@ -64,10 +67,6 @@ for (const path of files(join(root, ".vercel/output"))) {
     const source = name.slice(name.indexOf("/generated/") + 1);
     if (digest(readInput(source)) !== sha256) throw new Error(`Copied font asset changed: ${name}`);
     contributions[source] = { bytesInOutput: bytes.length };
-  } else if (name.startsWith(".vercel/output/functions/_render.func/src/")) {
-    const source = name.slice(".vercel/output/functions/_render.func/".length);
-    if (digest(readInput(source)) !== sha256) throw new Error(`Copied application source changed: ${name}`);
-    contributions[source] = { bytesInOutput: bytes.length };
   } else if (!/\.(?:json|gitkeep)$/.test(name) && !name.endsWith("/index.mjs")) {
     throw new Error(`Deployment output needs explicit byte provenance: ${name}`);
   }
@@ -82,7 +81,7 @@ for (const [name, record] of Object.entries(metadata.virtual)) {
   else throw new Error(`Unknown virtual runtime provenance: ${record.id}`);
 }
 let runtime;
-const runtimeNotice = ".vercel/output/notices/rolldown-runtime-LICENSE";
+const runtimeNotice = "dist/notices/rolldown-runtime-LICENSE";
 if (helpers.length) {
   runtime = readJson(join(root, "node_modules/rolldown/package.json"));
   const lock = readJson(join(root, "package-lock.json"));
@@ -98,14 +97,14 @@ const generated = Object.entries(metadata.outputs)
   .filter(([name, record]) => name !== runtimeNotice && !Object.keys(record.inputs).length).map(([name]) => name);
 const packagePath = (name) => `packages/font-registry/${name}`;
 const supplements = fonts.fonts.map((font) => ({
-  name: font.license.family, version: `css2-${font.cssSha256.slice(0, 16)}`, type: "file",
-  reference: `urn:oriha:registry-font:${font.id}:${font.cssSha256}`, license: font.license.license,
+  name: font.license.family, version: font.version ?? `css2-${font.cssSha256.slice(0, 16)}`, type: "file",
+  reference: `urn:oriha:registry-font:${font.id}:${font.cssSha256 ?? font.sourceSha256}`, license: font.license.license,
   files: [
     ...font.files.map((file) => packagePath(`generated/${file.url}`)),
-    packagePath(`generated/${font.cssFile}`), packagePath(`generated/${font.license.url}`),
+    packagePath(`generated/${font.cssFile ?? font.sourceFile}`), packagePath(`generated/${font.license.url}`),
     packagePath(font.license.file), packagePath("generated/provenance.json"),
   ],
-  evidence: `Actual downloaded CSS2/font bytes and retained upstream license: ${font.license.source}. The component version identifies the observed CSS hash, not an asserted upstream font version.`,
+  evidence: `Actual downloaded/converted font bytes, retained source evidence and upstream license: ${font.license.source}. The component version identifies the observed CSS hash, not an asserted upstream font version.`,
 }));
 if (runtime) {
   supplements.push({
@@ -117,9 +116,9 @@ if (runtime) {
 }
 if (snapshots.length || generated.length) {
   const framework = readJson(join(root, "node_modules/astro/package.json"));
-  const adapter = readJson(join(root, "node_modules/@astrojs/vercel/package.json"));
+  const adapter = readJson(join(root, "node_modules/@astrojs/node/package.json"));
   supplements.push({
-    name: "Astro/Vercel generated deployment modules", version: `${framework.version}-${adapter.version}`,
+    name: "Astro/Node generated deployment modules", version: `${framework.version}-${adapter.version}`,
     type: "library", reference: "urn:oriha:registry-generated-runtime", license: "MIT",
     files: [...snapshots, ...generated].map(packagePath),
     evidence: "Rendered virtual module snapshots, actual copied deployment bootstrap/config and assets without runtime modules; framework/compiler packages are not assumed wholly shipped. Actual positive-contribution dependency modules are recorded separately.",

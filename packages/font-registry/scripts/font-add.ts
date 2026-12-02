@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import type {
   FontRegistryConfig,
   FontRegistryFontKind,
+  FontRegistryConfigFont,
 } from "../src/registry-types.js";
 
 const VALID_KINDS = new Set<FontRegistryFontKind>(["heading", "body", "code"]);
@@ -13,6 +14,7 @@ const CONFIG_PATH = path.join(PACKAGE_ROOT, "registry.config.json");
 type AddArgs = {
   url: string | null;
   kinds: string[];
+  genericFamily: FontRegistryConfigFont["genericFamily"] | null;
 };
 
 type SpecimenFont = {
@@ -40,18 +42,24 @@ async function main(): Promise<void> {
     return kind;
   });
 
+  if (!args.genericFamily) {
+    fail("font:add requires --generic-family (sans-serif, serif, monospace).");
+  }
+
   const font = parseSpecimenUrl(args.url);
   const config = JSON.parse(await readFile(CONFIG_PATH, "utf8")) as FontRegistryConfig;
   const existing = config.fonts.find((entry) => entry.id === font.id);
 
   if (existing) {
     existing.kinds = mergeKinds(existing.kinds, kinds);
+    existing.genericFamily = args.genericFamily;
   } else {
     config.fonts.push({
       id: font.id,
       label: font.label,
       family: font.family,
       kinds: sortKinds(kinds),
+      genericFamily: args.genericFamily,
       source: {
         specimenUrl: font.specimenUrl,
         css2Family: `${encodeFamily(font.family)}:wght@400;700`,
@@ -67,7 +75,7 @@ async function main(): Promise<void> {
 }
 
 function parseArgs(argv: string[]): AddArgs {
-  const result: AddArgs = { url: null, kinds: [] };
+  const result: AddArgs = { url: null, kinds: [], genericFamily: null };
 
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -79,6 +87,10 @@ function parseArgs(argv: string[]): AddArgs {
       result.kinds.push(...splitKinds(requireValue(argv, ++index, "--kind")));
     } else if (arg.startsWith("--kind=")) {
       result.kinds.push(...splitKinds(arg.slice("--kind=".length)));
+    } else if (arg === "--generic-family") {
+      const value = requireValue(argv, ++index, "--generic-family");
+      if (!["sans-serif", "serif", "monospace"].includes(value)) fail("Invalid --generic-family.");
+      result.genericFamily = value as FontRegistryConfigFont["genericFamily"];
     } else {
       fail(`Unknown argument "${arg}".`);
     }

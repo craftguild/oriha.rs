@@ -104,14 +104,14 @@ kind = "frontend"
 manifest = "packages/font-registry/package.json"
 lockfile = "packages/font-registry/package-lock.json"
 package = "oriha-font-registry"
-target = "vercel-nodejs24"
-inputs = ["packages/font-registry/astro.config.mjs", "packages/font-registry/registry.config.json", "packages/font-registry/scripts/build-evidence.mjs", "packages/font-registry/scripts/bundle-evidence.mjs", "packages/font-registry/scripts/deployment-injection.mjs", "packages/font-registry/scripts/deployment-notices.mjs", "packages/font-registry/scripts/registry-assets.mjs", "packages/font-registry/scripts/build-registry.ts", "packages/font-registry/scripts/registry-provenance.ts"]
+target = "nodejs24"
+inputs = ["packages/font-registry/astro.config.mjs", "packages/font-registry/registry.config.json", "packages/font-registry/scripts/build-evidence.mjs", "packages/font-registry/scripts/bundle-evidence.mjs", "packages/font-registry/scripts/deployment-injection.mjs", "packages/font-registry/scripts/deployment-notices.mjs", "packages/font-registry/scripts/registry-assets.mjs", "packages/font-registry/scripts/build-registry.ts", "packages/font-registry/scripts/registry-provenance.ts", "packages/font-registry/scripts/sarasa-assets.ts"]
 input_dirs = ["packages/font-registry/generated", "packages/font-registry/licenses", "packages/font-registry/.craftguild/bundle/inputs"]
 supplemental = "packages/font-registry/.craftguild/bundle/supplemental.json"
 [artifacts.bundle]
 lockfile = "packages/font-registry/package-lock.json"
 metafile = "packages/font-registry/.craftguild/bundle/metafile.json"
-directory = "packages/font-registry/.vercel/output"
+directory = "packages/font-registry/dist"
 root = "packages/font-registry"
 command = ["node", "packages/font-registry/scripts/build-evidence.mjs"]
 
@@ -712,7 +712,7 @@ role = "test"
 reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
 
 [[sources]]
-pattern = "packages/font-registry/scripts/{build-evidence.mjs,build-registry.ts,bundle-evidence.mjs,deployment-injection.mjs,deployment-notices.mjs,font-add.ts,registry-assets.mjs,registry-provenance.ts}"
+pattern = "packages/font-registry/scripts/{build-evidence.mjs,build-registry.ts,bundle-evidence.mjs,deployment-injection.mjs,deployment-notices.mjs,font-add.ts,registry-assets.mjs,registry-provenance.ts,sarasa-assets.ts}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -737,7 +737,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "packages/font-registry/test/deployment-injection.test.mjs"
+pattern = "packages/font-registry/test/{deployment-injection.test.mjs,runtime.test.ts}"
 role = "test"
 reason = "Test-only module, fixture, benchmark or fuzz harness; not product runtime"
 

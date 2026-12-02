@@ -22,8 +22,14 @@ export function verifyLicenses(root) {
   const seen = new Set();
   for (const font of config.fonts) {
     const record = manifest.fonts.find((record) => record.id === font.id && record.family === font.family);
+    if (font.source.provider === "sarasa-release" && !/^[0-9a-f]{40}$/.test(font.source.licenseRevision)) {
+      throw new Error(`Missing pinned Sarasa license revision: ${font.id}`);
+    }
+    const licensePrefix = font.source.provider === "sarasa-release"
+      ? `https://raw.githubusercontent.com/be5invis/Sarasa-Gothic/${font.source.licenseRevision}/`
+      : `https://raw.githubusercontent.com/google/fonts/${manifest.revision}/`;
     if (!record || seen.has(record.id) || !/^licenses\/[a-z0-9-]+-(?:OFL|LICENSE)\.txt$/.test(record.file) ||
-        !record.source.startsWith(`https://raw.githubusercontent.com/google/fonts/${manifest.revision}/`)) {
+        !record.source.startsWith(licensePrefix)) {
       throw new Error(`Missing pinned font license identity: ${font.id}`);
     }
     if (digest(readFileSync(join(root, record.file))) !== record.sha256) throw new Error(`Changed license: ${font.id}`);
@@ -47,14 +53,16 @@ export function verifyAssets(root) {
     if (!indexed || !license || indexed.files.length !== font.files.length || font.license.sha256 !== license.sha256) {
       throw new Error(`Production font association differs: ${font.id}`);
     }
-    if (font.cssFile !== `sources/${font.id}.css`) throw new Error("Unowned CSS provenance path");
+    const sourceFile = font.cssFile ?? font.sourceFile;
+    const sourceHash = font.cssSha256 ?? font.sourceSha256;
+    if (sourceFile !== `sources/${font.id}.${font.cssFile ? "css" : "json"}`) throw new Error("Unowned source provenance path");
     const records = [
       ...font.files.map((file) => ({ ...file, path: file.url })),
-      { path: font.cssFile, sha256: font.cssSha256 },
+      { path: sourceFile, sha256: sourceHash },
       { path: font.license.url, sha256: license.sha256 },
     ];
     for (const record of records) {
-      if (!/^(?:fonts|sources)\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(record.path) && record.path !== font.cssFile) {
+      if (!/^(?:fonts|sources)\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(record.path) && record.path !== sourceFile) {
         throw new Error(`Unowned font output path: ${record.path}`);
       }
       const bytes = readFileSync(join(root, "generated", record.path));

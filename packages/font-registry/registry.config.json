@@ -1,8 +1,8 @@
 {
   "$schema": "./registry.schema.json",
-  "version": 1,
+  "version": 2,
   "source": {
-    "provider": "google-fonts-css2",
+    "provider": "curated-font-registry",
     "baseUrl": "https://fonts.googleapis.com/css2",
     "display": "swap",
     "policy": {
@@ -12,19 +12,6 @@
   },
   "fonts": [
     {
-      "id": "hachi-maru-pop",
-      "label": "Hachi Maru Pop",
-      "family": "Hachi Maru Pop",
-      "kinds": [
-        "heading",
-        "body"
-      ],
-      "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Hachi+Maru+Pop",
-        "css2Family": "Hachi+Maru+Pop:wght@400;700"
-      }
-    },
-    {
       "id": "ibm-plex-mono",
       "label": "IBM Plex Mono",
       "family": "IBM Plex Mono",
@@ -33,33 +20,65 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/IBM+Plex+Mono",
-        "css2Family": "IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700"
-      }
+        "css2Family": "IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "monospace"
     },
     {
-      "id": "inconsolata",
-      "label": "Inconsolata",
-      "family": "Inconsolata",
-      "kinds": [
-        "code"
-      ],
-      "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Inconsolata",
-        "css2Family": "Inconsolata:wght@400;500;700"
-      }
-    },
-    {
-      "id": "inter",
-      "label": "Inter",
-      "family": "Inter",
+      "id": "ibm-plex-sans",
+      "label": "IBM Plex Sans",
+      "family": "IBM Plex Sans",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Inter",
-        "css2Family": "Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+        "css2Family": "IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "sans-serif"
+    },
+    {
+      "id": "ibm-plex-sans-jp",
+      "label": "IBM Plex Sans JP",
+      "family": "IBM Plex Sans JP",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/IBM+Plex+Sans+JP",
+        "css2Family": "IBM+Plex+Sans+JP:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
+    },
+    {
+      "id": "ibm-plex-sans-kr",
+      "label": "IBM Plex Sans KR",
+      "family": "IBM Plex Sans KR",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/IBM+Plex+Sans+KR",
+        "css2Family": "IBM+Plex+Sans+KR:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
+    },
+    {
+      "id": "ibm-plex-serif",
+      "label": "IBM Plex Serif",
+      "family": "IBM Plex Serif",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/IBM+Plex+Serif",
+        "css2Family": "IBM+Plex+Serif:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "serif"
     },
     {
       "id": "jetbrains-mono",
@@ -70,34 +89,37 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/JetBrains+Mono",
-        "css2Family": "JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700"
-      }
+        "css2Family": "JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "monospace"
     },
     {
-      "id": "lato",
-      "label": "Lato",
-      "family": "Lato",
+      "id": "literata",
+      "label": "Literata",
+      "family": "Literata",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Lato",
-        "css2Family": "Lato:ital,wght@0,400;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Literata",
+        "css2Family": "Literata:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "serif"
     },
     {
-      "id": "libre-baskerville",
-      "label": "Libre Baskerville",
-      "family": "Libre Baskerville",
+      "id": "m-plus-1",
+      "label": "M PLUS 1",
+      "family": "M PLUS 1",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Libre+Baskerville",
-        "css2Family": "Libre+Baskerville:ital,wght@0,400;0,700;1,400"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/M+PLUS+1",
+        "css2Family": "M+PLUS+1:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
     },
     {
       "id": "m-plus-1-code",
@@ -109,33 +131,8 @@
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/M+PLUS+1+Code",
         "css2Family": "M+PLUS+1+Code:wght@400;700"
-      }
-    },
-    {
-      "id": "merriweather",
-      "label": "Merriweather",
-      "family": "Merriweather",
-      "kinds": [
-        "heading",
-        "body"
-      ],
-      "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Merriweather",
-        "css2Family": "Merriweather:ital,wght@0,400;0,700;1,400;1,700"
-      }
-    },
-    {
-      "id": "montserrat",
-      "label": "Montserrat",
-      "family": "Montserrat",
-      "kinds": [
-        "heading",
-        "body"
-      ],
-      "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Montserrat",
-        "css2Family": "Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700"
-      }
+      },
+      "genericFamily": "monospace"
     },
     {
       "id": "noto-sans",
@@ -147,8 +144,37 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans",
-        "css2Family": "Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700"
-      }
+        "css2Family": "Noto+Sans:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "sans-serif"
+    },
+    {
+      "id": "noto-sans-jp",
+      "label": "Noto Sans JP",
+      "family": "Noto Sans JP",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans+JP",
+        "css2Family": "Noto+Sans+JP:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
+    },
+    {
+      "id": "noto-sans-kr",
+      "label": "Noto Sans KR",
+      "family": "Noto Sans KR",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans+KR",
+        "css2Family": "Noto+Sans+KR:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
     },
     {
       "id": "noto-sans-mono",
@@ -159,98 +185,107 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans+Mono",
-        "css2Family": "Noto+Sans+Mono:wght@400;500;700"
-      }
+        "css2Family": "Noto+Sans+Mono:wght@400;700"
+      },
+      "genericFamily": "monospace"
     },
     {
-      "id": "open-sans",
-      "label": "Open Sans",
-      "family": "Open Sans",
+      "id": "noto-sans-sc",
+      "label": "Noto Sans SC",
+      "family": "Noto Sans SC",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Open+Sans",
-        "css2Family": "Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans+SC",
+        "css2Family": "Noto+Sans+SC:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
     },
     {
-      "id": "oswald",
-      "label": "Oswald",
-      "family": "Oswald",
+      "id": "noto-sans-tc",
+      "label": "Noto Sans TC",
+      "family": "Noto Sans TC",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Oswald",
-        "css2Family": "Oswald:wght@400;500;600;700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Sans+TC",
+        "css2Family": "Noto+Sans+TC:wght@400;700"
+      },
+      "genericFamily": "sans-serif"
     },
     {
-      "id": "playfair-display",
-      "label": "Playfair Display",
-      "family": "Playfair Display",
+      "id": "noto-serif",
+      "label": "Noto Serif",
+      "family": "Noto Serif",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Playfair+Display",
-        "css2Family": "Playfair+Display:ital,wght@0,400;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Serif",
+        "css2Family": "Noto+Serif:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "serif"
     },
     {
-      "id": "poppins",
-      "label": "Poppins",
-      "family": "Poppins",
+      "id": "noto-serif-jp",
+      "label": "Noto Serif JP",
+      "family": "Noto Serif JP",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Poppins",
-        "css2Family": "Poppins:ital,wght@0,400;0,600;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Serif+JP",
+        "css2Family": "Noto+Serif+JP:wght@400;700"
+      },
+      "genericFamily": "serif"
     },
     {
-      "id": "roboto",
-      "label": "Roboto",
-      "family": "Roboto",
+      "id": "noto-serif-kr",
+      "label": "Noto Serif KR",
+      "family": "Noto Serif KR",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Roboto",
-        "css2Family": "Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Serif+KR",
+        "css2Family": "Noto+Serif+KR:wght@400;700"
+      },
+      "genericFamily": "serif"
     },
     {
-      "id": "roboto-mono",
-      "label": "Roboto Mono",
-      "family": "Roboto Mono",
-      "kinds": [
-        "code"
-      ],
-      "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Roboto+Mono",
-        "css2Family": "Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700"
-      }
-    },
-    {
-      "id": "roboto-slab",
-      "label": "Roboto Slab",
-      "family": "Roboto Slab",
+      "id": "noto-serif-sc",
+      "label": "Noto Serif SC",
+      "family": "Noto Serif SC",
       "kinds": [
         "heading",
         "body"
       ],
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Roboto+Slab",
-        "css2Family": "Roboto+Slab:wght@400;500;600;700"
-      }
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Serif+SC",
+        "css2Family": "Noto+Serif+SC:wght@400;700"
+      },
+      "genericFamily": "serif"
+    },
+    {
+      "id": "noto-serif-tc",
+      "label": "Noto Serif TC",
+      "family": "Noto Serif TC",
+      "kinds": [
+        "heading",
+        "body"
+      ],
+      "source": {
+        "specimenUrl": "https://fonts.google.com/specimen/Noto+Serif+TC",
+        "css2Family": "Noto+Serif+TC:wght@400;700"
+      },
+      "genericFamily": "serif"
     },
     {
       "id": "source-code-pro",
@@ -261,8 +296,9 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Source+Code+Pro",
-        "css2Family": "Source+Code+Pro:ital,wght@0,400;0,500;0,700;1,400;1,700"
-      }
+        "css2Family": "Source+Code+Pro:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "monospace"
     },
     {
       "id": "source-sans-3",
@@ -274,8 +310,9 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Source+Sans+3",
-        "css2Family": "Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700"
-      }
+        "css2Family": "Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "sans-serif"
     },
     {
       "id": "source-serif-4",
@@ -287,32 +324,132 @@
       ],
       "source": {
         "specimenUrl": "https://fonts.google.com/specimen/Source+Serif+4",
-        "css2Family": "Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,700"
-      }
+        "css2Family": "Source+Serif+4:ital,wght@0,400;0,700;1,400;1,700"
+      },
+      "genericFamily": "serif"
     },
     {
-      "id": "space-mono",
-      "label": "Space Mono",
-      "family": "Space Mono",
+      "id": "sarasa-mono-j",
+      "label": "Sarasa Mono J",
+      "family": "Sarasa Mono J",
       "kinds": [
         "code"
       ],
+      "genericFamily": "monospace",
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Space+Mono",
-        "css2Family": "Space+Mono:ital,wght@0,400;0,700;1,400;1,700"
+        "provider": "sarasa-release",
+        "specimenUrl": "https://github.com/be5invis/Sarasa-Gothic",
+        "version": "1.0.44",
+        "licenseRevision": "7e4d1074d586870d64d8a8486b65d31bcb6b3b3d",
+        "archive": {
+          "url": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.44/SarasaMonoJ-TTF-1.0.44.7z",
+          "sha256": "a9cf984dbf2c4c8450c38bdf751c3842585bd20d0edf4469775a087abcad27ef"
+        },
+        "files": [
+          {
+            "member": "SarasaMonoJ-Regular.ttf",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "member": "SarasaMonoJ-Bold.ttf",
+            "weight": "700",
+            "style": "normal"
+          }
+        ]
       }
     },
     {
-      "id": "zen-maru-gothic",
-      "label": "Zen Maru Gothic",
-      "family": "Zen Maru Gothic",
+      "id": "sarasa-mono-sc",
+      "label": "Sarasa Mono SC",
+      "family": "Sarasa Mono SC",
       "kinds": [
-        "heading",
-        "body"
+        "code"
       ],
+      "genericFamily": "monospace",
       "source": {
-        "specimenUrl": "https://fonts.google.com/specimen/Zen+Maru+Gothic",
-        "css2Family": "Zen+Maru+Gothic:wght@400;700"
+        "provider": "sarasa-release",
+        "specimenUrl": "https://github.com/be5invis/Sarasa-Gothic",
+        "version": "1.0.44",
+        "licenseRevision": "7e4d1074d586870d64d8a8486b65d31bcb6b3b3d",
+        "archive": {
+          "url": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.44/SarasaMonoSC-TTF-1.0.44.7z",
+          "sha256": "202e7dc6edf6edc8b289be28784e2b92e4fcff6e77d3df5ffe780073d9abd2d7"
+        },
+        "files": [
+          {
+            "member": "SarasaMonoSC-Regular.ttf",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "member": "SarasaMonoSC-Bold.ttf",
+            "weight": "700",
+            "style": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarasa-mono-tc",
+      "label": "Sarasa Mono TC",
+      "family": "Sarasa Mono TC",
+      "kinds": [
+        "code"
+      ],
+      "genericFamily": "monospace",
+      "source": {
+        "provider": "sarasa-release",
+        "specimenUrl": "https://github.com/be5invis/Sarasa-Gothic",
+        "version": "1.0.44",
+        "licenseRevision": "7e4d1074d586870d64d8a8486b65d31bcb6b3b3d",
+        "archive": {
+          "url": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.44/SarasaMonoTC-TTF-1.0.44.7z",
+          "sha256": "32869943cb292425d364f02bd738620fc807709b2d19620ec76528ab0ffeaac6"
+        },
+        "files": [
+          {
+            "member": "SarasaMonoTC-Regular.ttf",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "member": "SarasaMonoTC-Bold.ttf",
+            "weight": "700",
+            "style": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarasa-mono-k",
+      "label": "Sarasa Mono K",
+      "family": "Sarasa Mono K",
+      "kinds": [
+        "code"
+      ],
+      "genericFamily": "monospace",
+      "source": {
+        "provider": "sarasa-release",
+        "specimenUrl": "https://github.com/be5invis/Sarasa-Gothic",
+        "version": "1.0.44",
+        "licenseRevision": "7e4d1074d586870d64d8a8486b65d31bcb6b3b3d",
+        "archive": {
+          "url": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.44/SarasaMonoK-TTF-1.0.44.7z",
+          "sha256": "3d453b6925dad1f43c29a37ee7dc9c5ebac64e6e2f36ed9521f5fe596d7612e6"
+        },
+        "files": [
+          {
+            "member": "SarasaMonoK-Regular.ttf",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "member": "SarasaMonoK-Bold.ttf",
+            "weight": "700",
+            "style": "normal"
+          }
+        ]
       }
     }
   ]
