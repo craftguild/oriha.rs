@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "group": "oriha",
+  "config_hash": "9c900a2cc5c2a9a8860c411ce9cc142d52fd7e3a3efe9699b7c790de18a5412b",
+  "head": "e93d7ee1ce869acd19b6873b6b187a6382b584ea",
+  "base": "v0.3.0",
+  "current": "0.3.0",
+  "next": "0.4.0",
+  "tag": "v0.4.0",
+  "bump": "minor",
+  "mode": "normal",
+  "prepared": false,
+  "receipt_path": "docs/releases/v0.4.0.json",
+  "notes": "# v0.4.0\n\nGroup: `oriha`\n\nCompare: `v0.3.0` → `e93d7ee1ce869acd19b6873b6b187a6382b584ea`\n\n## Changes\n\n- feat!: remove watermark rendering from Oriha (e93d7ee1ce869acd19b6873b6b187a6382b584ea)\n\n## Breaking changes\n\n- remove WatermarkOptions, watermark render/PDF inputs, CLI watermark flags, theme tokens and HTML nodes. Native applications need matching regenerated bindings and a rebuild; previous prepared records must be regenerated. (e93d7ee1ce869acd19b6873b6b187a6382b584ea)\n",
+  "changes": [
+    {
+      "path": "Cargo.toml",
+      "before": "405b8b2d418a0b2b07a74c76c8d6b921d026d312fcc31c9c20f70e608207c19a",
+      "after": "2b57986f1e1f1c9c2b37d6d28632810bb8057463886016f3f8454bf6c13a2136"
+    },
+    {
+      "path": "Cargo.lock",
+      "before": "f43c0e44bf7a5741353d815c82095ee0571294977ddb4c9cef8853bce9ed95a2",
+      "after": "2e616edcfe7fc6281c1c0ec33350d110a3c4b193e1aef68be11685527f1b577c"
+    },
+    {
+      "path": "packages/expo-oriha/package.json",
+      "before": "a6897a900fa385f05051bdcab8bc96fc02d0edb00109f58ca9974e613b52ee78",
+      "after": "0f9a637ede6381bb82527616a3ddf91b16c8301d04adb82cbc84e40a051787d9"
+    },
+    {
+      "path": "packages/expo-oriha/package-lock.json",
+      "before": "7cdb5141c0995ad839fa1265d65fcffcdb62c27f652f12859522f9f51c093631",
+      "after": "4bcf02cd1d37e61f1d7dd6d4c1e8e13509e4e25af8a7a6796eb6a923aaa25417"
+    },
+    {
+      "path": "docs/releases/v0.4.0.md",
+      "before": null,
+      "after": "d0f8fb0333fe8c1e81d2b924f6b1a3562b5c1abe9a247ca1ab0befcdb5911542"
+    }
+  ]
+}
