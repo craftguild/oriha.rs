@@ -31,7 +31,6 @@ pub(crate) fn input_to_core(input: RenderInput) -> oriha_core::RenderInput {
             block_borders: rendering_options.block_borders,
         },
         render_options: oriha_core::RenderOptions {
-            watermark: input.watermark.map(Into::into),
             source_attributes: input.source_attributes,
             table_of_contents: input.table_of_contents,
             ..Default::default()

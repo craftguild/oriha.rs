@@ -24,7 +24,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  inspect:
+    name: Inspect existing Swift assets
+    runs-on: warp-ubuntu-2404-x64-4x
+    outputs:
+      build: ${{ steps.inspect.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      - name: Inspect published assets before rebuilding
+        id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+        run: python3 tools/swift-assets.py --repo "$GITHUB_REPOSITORY" --tag "$RELEASE_TAG"
   build:
+    needs: inspect
+    if: needs.inspect.outputs.build == 'true'
     name: Build macOS Swift binding assets
     runs-on: warp-macos-26-arm64-6x
     env:
@@ -162,5 +180,4 @@ jobs:
         run: |
           gh release upload "${{ steps.package.outputs.release_tag }}" \
             "${{ steps.package.outputs.asset_path }}" \
-            "${{ steps.package.outputs.checksum_asset_path }}" \
-            --clobber
+            "${{ steps.package.outputs.checksum_asset_path }}"

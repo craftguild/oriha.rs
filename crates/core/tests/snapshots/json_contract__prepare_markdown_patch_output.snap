@@ -1,5 +1,6 @@
 ---
 source: crates/core/tests/json_contract.rs
+assertion_line: 332
 expression: prepared
 ---
 {
@@ -127,5 +128,5 @@ expression: prepared
       }
     ]
   },
-  "version": 1
+  "version": 2
 }

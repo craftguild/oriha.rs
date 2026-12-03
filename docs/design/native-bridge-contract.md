@@ -18,6 +18,6 @@ namespace requirements that preserve the generated UniFFI ABI.
 
 ## Rendering ownership
 
-The bridge accepts no subscription identity or entitlement. Every supported renderer and every catalog option is available. Applications resolve their own effective appearance before calling Oriha and supply any watermark explicitly. Preview and print output have no implicit application branding.
+The bridge accepts no subscription identity or entitlement. Every supported renderer and every catalog option is available. Applications resolve their own effective appearance before calling Oriha. Preview and print output have no implicit application branding.
 
 `RenderStats` schema 2 contains technical counts and diagnostics only. Network telemetry, persisted queues and collection services belong to the embedding application, outside the Oriha distribution. Prepared layout, patch and HTML export contracts carry preparation diagnostics, without commercial policy state. Their bridge versions are 3, 2 and 3 respectively; regenerate native bindings and rebuild native applications when changing these records.

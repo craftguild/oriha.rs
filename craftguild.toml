@@ -333,12 +333,12 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/core/src/theme/styles/{code-callouts.css,diagrams-watermark.css,document.css,syntax.css}"
+pattern = "crates/core/src/theme/styles/{code-callouts.css,diagrams.css,document.css,syntax.css}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "crates/core/src/types/{document.rs,measurements.rs,options.rs,patch.rs,prepared.rs,stats.rs,stats_kinds.rs,stats_tests.rs,watermark_tests.rs}"
+pattern = "crates/core/src/types/{document.rs,measurements.rs,options.rs,patch.rs,prepared.rs,stats.rs,stats_kinds.rs,stats_tests.rs}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -693,7 +693,7 @@ role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
 [[sources]]
-pattern = "tools/{artifacts.sh,browser-result.mjs,check-bindings.py,check-font-licenses.mjs,check-font-runtime.mjs,check-licenses.py,generate-expo.mjs,npm-checks.mjs,rust-format.py,standards.sh,library-entry.py,expo-ownership.py,android-compiler.py,tokei.py}"
+pattern = "tools/{artifacts.sh,browser-result.mjs,check-bindings.py,check-font-licenses.mjs,check-font-runtime.mjs,check-licenses.py,generate-expo.mjs,npm-checks.mjs,rust-format.py,standards.sh,library-entry.py,expo-ownership.py,android-compiler.py,tokei.py,swift-assets.py}"
 role = "implementation"
 reason = "First-party runtime, generator, packaging, example, build or verification implementation"
 
@@ -851,3 +851,14 @@ output = "scripts/install.sh"
 pattern = "scripts/install.sh"
 role = "implementation"
 reason = "Common generated download installer; measured shell implementation"
+
+[[sources]]
+pattern = "tools/tests/test_swift_assets.py"
+role = "test"
+reason = "SDK release asset inspection regression tests"
+
+[[commands]]
+id = "swift-assets"
+purpose = "Preserve qualified Swift artifacts and reject incomplete or mismatched releases"
+phase = "check"
+argv = ["python3", "-m", "unittest", "discover", "-s", "tools/tests", "-p", "test_swift_assets.py"]

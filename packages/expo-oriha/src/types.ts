@@ -4,7 +4,6 @@ import type {
   BridgeRenderInput,
   BridgeRenderingOptions,
   RenderOutput,
-  WatermarkOptions,
 } from "../generated/generatedBridgeTypes";
 
 export type {
@@ -50,7 +49,6 @@ export type {
   TextMeasurementRunResult,
   TextMeasurementStyle,
   Viewport,
-  WatermarkOptions,
 } from "../generated/generatedBridgeTypes";
 export {
   AppearanceStyle,
@@ -100,7 +98,6 @@ export type OrihaPdfExportOptions = {
   paperSize?: OrihaPdfPaperSize;
   orientation?: OrihaPdfOrientation;
   margin?: string;
-  watermark?: false | WatermarkOptions;
   renderingOptions?: Partial<BridgeRenderingOptions>;
 };
 

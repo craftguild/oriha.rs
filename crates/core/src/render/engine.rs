@@ -153,11 +153,7 @@ impl OrihaEngine {
         );
         let block_body_len = body.len();
         render_footnote_section(&context, &mut state, &mut body);
-        let body_with_options = render_body_with_options(&body, input);
-        let tail_html = body_with_options
-            .get(block_body_len..)
-            .unwrap_or_default()
-            .to_string();
+        let tail_html = body.get(block_body_len..).unwrap_or_default().to_string();
         let snapshot_blocks = patch::snapshot_blocks_from_rendered(&state.rendered_patch_blocks);
         let mut snapshot = patch::build_snapshot(
             settings_fingerprint,

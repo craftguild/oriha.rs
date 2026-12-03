@@ -25,7 +25,7 @@ Plain semantic HTML without generated CSS:
 cargo run -p oriha -- render --plain examples/markdown/comprehensive.md
 ```
 
-Dark/simple themed HTML with print CSS and watermark:
+Dark/simple themed HTML with print CSS:
 
 ```sh
 cargo run -p oriha -- render \
@@ -36,7 +36,5 @@ cargo run -p oriha -- render \
   --print \
   --page-size "A4 landscape" \
   --margin 10mm \
-  --watermark-text "Draft preview" \
-  --watermark-opacity 0.35 \
   examples/markdown/comprehensive.md
 ```

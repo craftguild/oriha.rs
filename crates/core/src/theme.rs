@@ -33,7 +33,6 @@ const MIN_BODY_FONT_SIZE_PX: f32 = 12.0;
 const MAX_BODY_FONT_SIZE_PX: f32 = 24.0;
 const CODE_LABEL_FONT_SIZE_RATIO: f32 = 13.0 / DEFAULT_BODY_FONT_SIZE_PX;
 const CODE_BLOCK_FONT_SIZE_RATIO: f32 = 14.0 / DEFAULT_BODY_FONT_SIZE_PX;
-const WATERMARK_FONT_SIZE_RATIO: f32 = 11.0 / DEFAULT_BODY_FONT_SIZE_PX;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum ThemeStyle {
@@ -70,7 +69,6 @@ pub(crate) struct ThemeTokens {
     pub callout: CalloutTokens,
     pub diagram: DiagramTokens,
     pub task: TaskTokens,
-    pub watermark: WatermarkTokens,
     pub layout: LayoutTokens,
     pub syntax: SyntaxTokens,
 }
@@ -164,13 +162,6 @@ pub(crate) struct TaskTokens {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(crate) struct WatermarkTokens {
-    pub text: String,
-    pub opacity: String,
-    pub qr_opacity: String,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct LayoutTokens {
     pub content_padding: String,
     pub content_max_width: String,
@@ -222,7 +213,6 @@ pub(crate) fn resolve_theme(options: &AppearanceOptions) -> ResolvedTheme {
         callout: callout_tokens(variant, style),
         diagram: diagram_tokens(variant),
         task: task_tokens(variant),
-        watermark: watermark_tokens(variant),
         layout: layout_tokens(style),
         syntax: syntax_tokens(&options.syntax_theme, variant),
     };
@@ -293,7 +283,7 @@ pub(crate) fn render_css(theme: &ResolvedTheme) -> String {
         concat!(
             include_str!("theme/styles/document.css"),
             include_str!("theme/styles/code-callouts.css"),
-            include_str!("theme/styles/diagrams-watermark.css"),
+            include_str!("theme/styles/diagrams.css"),
             include_str!("theme/styles/syntax.css"),
             "{block_borders_css}\n{print_css}\n"
         ),
@@ -729,13 +719,7 @@ mod tests {
         assert!(css.contains(".oriha-callout__title-text"));
         assert!(!css.contains("border-left: 0.28rem"));
         assert!(css.contains("--oriha-diagram-bg"));
-        assert!(css.contains("--oriha-watermark-text"));
-        assert!(css.contains(".oriha-watermark {\n  align-items: center;\n  bottom: 16px;"));
-        assert!(css.contains("left: 50%;"));
-        assert!(css.contains("transform: translateX(-50%);"));
-        assert!(css.contains(".oriha-watermark__image {\n  display: block;\n  height: 44px;"));
-        assert!(css.contains("width: 44px;"));
-        assert!(css.contains(".oriha-watermark__text"));
+        assert!(!css.contains("oriha-watermark"));
         assert!(css.contains(".oriha-callout + .oriha-callout"));
         assert!(css.contains("white-space: nowrap;"));
         assert!(css.contains(".oriha-table-scroll-wrapper"));
@@ -781,7 +765,7 @@ mod tests {
         assert!(css.contains(".oriha-image__caption"));
         assert!(css.contains(".oriha-inline-image"));
         assert!(css.contains("background: var(--oriha-code-header-bg);"));
-        assert!(css.contains(".oriha-document img:not(.oriha-watermark__image):not(.oriha-image__img):not(.oriha-inline-image)"));
+        assert!(css.contains(".oriha-document img:not(.oriha-image__img):not(.oriha-inline-image)"));
         assert!(css.contains("overflow-x: auto;"));
         assert!(css.contains("max-width: none;"));
     }

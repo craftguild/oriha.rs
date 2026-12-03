@@ -3,7 +3,6 @@ import type {
   OrihaPdfExportOptions,
   OrihaPdfOrientation,
   OrihaPdfPaperSize,
-  WatermarkOptions,
 } from "../types";
 
 export const DEFAULT_PDF_MARGIN = "12mm";
@@ -20,6 +19,11 @@ export type NormalizedPdfExportOptions = {
 export function normalizePdfExportOptions(
   options: OrihaPdfExportOptions | undefined,
 ): NormalizedPdfExportOptions {
+  for (const key of Object.keys(options ?? {})) {
+    if (!["paperSize", "orientation", "margin", "renderingOptions"].includes(key)) {
+      throw new TypeError(`Unsupported PDF export option: ${key}`);
+    }
+  }
   return {
     margin: options?.margin ?? DEFAULT_PDF_MARGIN,
     orientation: options?.orientation ?? DEFAULT_PDF_ORIENTATION,
@@ -42,10 +46,6 @@ export function buildPdfRenderInput(
     markdown: baseInput.markdown,
     renderingOptions,
   };
-  const watermark = resolvePdfWatermark(
-    baseInput.watermark,
-    options?.watermark,
-  );
 
   return {
     ...mergedInput,
@@ -57,41 +57,6 @@ export function buildPdfRenderInput(
         normalizedOptions.orientation,
       ),
     },
-    watermark,
-  };
-}
-
-export function resolvePdfWatermark(
-  existingWatermark: WatermarkOptions | undefined,
-  requestedWatermark: OrihaPdfExportOptions["watermark"],
-): WatermarkOptions | undefined {
-  if (requestedWatermark === false) {
-    return undefined;
-  }
-  if (requestedWatermark !== undefined) {
-    return normalizeWatermark(requestedWatermark);
-  }
-  return existingWatermark;
-}
-
-export function normalizeWatermark(
-  watermark: WatermarkOptions,
-): WatermarkOptions {
-  if (typeof watermark !== "object" || watermark === null || Array.isArray(watermark) || typeof watermark.text !== "string") {
-    throw new TypeError("watermark must be an object with explicit text (use an empty string for image-only output)");
-  }
-  for (const key of Object.keys(watermark)) {
-    if (!["text", "imageSrc", "opacity"].includes(key)) {
-      throw new TypeError(`Unsupported watermark field: ${key}`);
-    }
-  }
-  return {
-    imageSrc: watermark.imageSrc,
-    opacity: watermark.opacity,
-    text:
-      typeof watermark.text === "string" && watermark.text.trim().length > 0
-        ? watermark.text
-        : "",
   };
 }
 

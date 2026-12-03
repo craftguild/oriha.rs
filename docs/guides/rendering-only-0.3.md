@@ -45,9 +45,9 @@ The app generates `qrSvg`; Oriha accepts its image URI and does not generate the
 For text-only output, omit `imageSrc`; for image-only output, pass `text: ""`.
 Omitted PDF watermark options inherit only a caller-supplied base input watermark.
 An explicit object replaces the entire watermark; `false` clears it without consulting a plan.
-See the [Expo guide](expo.md#explicit-pdf-watermarks) for the equivalent native render input and CLI options.
+See the [Expo guide](https://github.com/craftguild/oriha.rs/blob/v0.3.0/docs/guides/expo.md#explicit-pdf-watermarks) for the equivalent native render input and CLI options.
 
-Local images must be read by the app and embedded as data URIs for portable PDF output; see the [local image example](expo.md#local-watermark-images).
+Local images must be read by the app and embedded as data URIs for portable PDF output; see the [local image example](https://github.com/craftguild/oriha.rs/blob/v0.3.0/docs/guides/expo.md#local-watermark-images).
 
 ## Schema and native rebuild
 

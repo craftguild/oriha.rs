@@ -4,7 +4,7 @@ mod presentation;
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use oriha_core::{
     render, render_json, AppearanceOptions, ColorScheme, FeatureFlags, FontFamilySpec,
-    PrintOptions, RenderInput, RenderMode, RenderOptions, TableBorderStyle, WatermarkOptions,
+    PrintOptions, RenderInput, RenderMode, RenderOptions, TableBorderStyle,
 };
 use std::{fs, io::Read, process};
 
@@ -43,7 +43,7 @@ fn run(cli: Cli) -> Result<(), String> {
                     RenderMode::StyledHtml
                 },
                 appearance: options.appearance_options(),
-                render_options: options.render_options(),
+                render_options: RenderOptions::default(),
                 features: options.feature_flags(),
                 ..default_input()
             });
@@ -149,15 +149,6 @@ struct RenderCommand {
     /// Set @page margin when print CSS is enabled.
     #[arg(long)]
     margin: Option<String>,
-    /// Render watermark text.
-    #[arg(long)]
-    watermark_text: Option<String>,
-    /// Render watermark image source.
-    #[arg(long)]
-    watermark_image: Option<String>,
-    /// Override watermark opacity.
-    #[arg(long)]
-    watermark_opacity: Option<f32>,
     /// Render LaTeX math blocks and inline math as SVG.
     #[arg(long)]
     math: bool,
@@ -201,30 +192,6 @@ impl RenderCommand {
             });
         }
         appearance
-    }
-
-    fn render_options(&self) -> RenderOptions {
-        let watermark = if self.watermark_text.is_some()
-            || self.watermark_image.is_some()
-            || self.watermark_opacity.is_some()
-        {
-            let mut watermark = WatermarkOptions::default();
-            if let Some(text) = self.watermark_text.clone() {
-                watermark.text = text;
-            }
-            if self.watermark_image.is_some() {
-                watermark.image_src = self.watermark_image.clone();
-            }
-            watermark.opacity = self.watermark_opacity;
-            Some(watermark)
-        } else {
-            None
-        };
-
-        RenderOptions {
-            watermark,
-            ..RenderOptions::default()
-        }
     }
 
     fn feature_flags(&self) -> FeatureFlags {
@@ -325,7 +292,6 @@ mod tests {
     fn render_args_default_to_decorated_output() {
         let options = parse_render_args(&[]);
         let appearance = options.appearance_options();
-        let render_options = options.render_options();
 
         assert!(!options.plain);
         assert!(options.path.is_none());
@@ -334,7 +300,6 @@ mod tests {
         assert!(appearance.shadows);
         assert!(!appearance.full_table_data);
         assert!(!appearance.block_borders);
-        assert!(render_options.watermark.is_none());
         assert_eq!(options.feature_flags(), FeatureFlags::default());
     }
 
@@ -347,7 +312,7 @@ mod tests {
     }
 
     #[test]
-    fn render_args_parse_theme_print_and_watermark_options() {
+    fn render_args_parse_theme_and_print_options() {
         let options = parse_render_args(&[
             "--color-scheme=dark",
             "--style",
@@ -370,16 +335,9 @@ mod tests {
             "--page-size",
             "A4 landscape",
             "--margin=10mm",
-            "--watermark-text",
-            "Draft",
-            "--watermark-image",
-            "data:image/png;base64,abc",
-            "--watermark-opacity",
-            "0.35",
             "examples/markdown/comprehensive.md",
         ]);
         let appearance = options.appearance_options();
-        let render_options = options.render_options();
 
         assert_eq!(
             options.path.as_deref(),
@@ -397,20 +355,17 @@ mod tests {
         let print = appearance.print.expect("print options");
         assert_eq!(print.page_size.as_deref(), Some("A4 landscape"));
         assert_eq!(print.margin.as_deref(), Some("10mm"));
-        let watermark = render_options.watermark.expect("watermark");
-        assert_eq!(watermark.text, "Draft");
-        assert_eq!(
-            watermark.image_src.as_deref(),
-            Some("data:image/png;base64,abc")
-        );
-        assert_eq!(watermark.opacity, Some(0.35));
     }
 
     #[test]
     fn render_args_reject_invalid_option_values() {
         assert!(Cli::try_parse_from(["oriha", "render", "--color-scheme", "sepia"]).is_err());
         assert!(Cli::try_parse_from(["oriha", "render", "--table-border-style=outer"]).is_err());
-        assert!(Cli::try_parse_from(["oriha", "render", "--watermark-opacity", "opaque"]).is_err());
+        assert!(Cli::try_parse_from(["oriha", "render", "--watermark-text", "Draft"]).is_err());
+        assert!(
+            Cli::try_parse_from(["oriha", "render", "--watermark-image", "draft.png"]).is_err()
+        );
+        assert!(Cli::try_parse_from(["oriha", "render", "--watermark-opacity", "0.2"]).is_err());
     }
 
     #[test]

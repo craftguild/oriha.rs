@@ -4,7 +4,7 @@ Expo module wrapper for the Oriha Rust document engine.
 
 The public JS API accepts typed rendering options.
 All supported rendering, syntax themes and installed fonts are available to every caller.
-Applications own their commercial policy and any optional watermark content.
+Applications own their commercial policy.
 
 ```ts
 import {
@@ -51,7 +51,7 @@ const settings = useOrihaRenderSettings({ locale });
 
 Rendering appearance lives under `renderingOptions`. The same options are used
 by preview rendering and by PDF export from a preview ref. PDF export-specific
-settings such as paper size, orientation, margin, and watermark stay on the PDF
+settings such as paper size, orientation and margin stay on the PDF
 export options.
 
 ```tsx
@@ -88,69 +88,8 @@ await previewRef.current?.exportPdf({
 });
 ```
 
-### Explicit PDF watermarks
-
-Oriha has no built-in branding, default QR payload, subscription state or automatic watermark.
-The caller supplies `WatermarkOptions` through the preview handle's PDF export options:
-
-```ts
-import type { WatermarkOptions } from "@craftguild/expo-oriha";
-
-const watermark: WatermarkOptions = {
-  text: "Generated with Reader",
-  opacity: 0.2,
-};
-await previewRef.current?.exportPdf({ watermark });
-```
-
-`text` is required; use an empty string for image-only output.
-`imageSrc` is optional and accepts an image URI, including a data URI.
-For a QR watermark, generate the QR image in the application and pass its SVG or PNG data URI as `imageSrc`; Oriha does not turn a URL into a QR code.
-`opacity` is optional, with a supported range from 0 to 1.
-
-```ts
-const watermark: WatermarkOptions = {
-  text: "Reader copy",
-  imageSrc: `data:image/svg+xml,${encodeURIComponent(qrSvg)}`,
-  opacity: 0.2,
-};
-await previewRef.current?.exportPdf({ watermark });
-await previewRef.current?.exportPdf({ watermark: false });
-```
-
-Here `qrSvg` is the application's already-generated SVG string.
-Omitting the PDF option inherits only an explicitly supplied base input watermark; without one there is no watermark.
-Passing an object replaces the whole watermark, while `false` clears it regardless of any app entitlement.
-The same content object can be passed as the top-level `watermark` field of `prepareMarkdownLayout` input or the native `RenderInput.watermark` field.
-The CLI accepts explicit `--watermark-text`, `--watermark-image` and `--watermark-opacity` arguments.
-
-### Local watermark images
-
-Read a local image into a data URI before passing it to Oriha.
-The renderer writes `imageSrc` into HTML and does not read filesystem paths or convert React Native asset handles.
-In particular, iOS HTML printing does not support local asset URLs; the [Expo Print documentation](https://docs.expo.dev/versions/latest/sdk/print/) recommends embedded Base64 content.
-For a PNG file already accessible to the app, the [Expo FileSystem API](https://docs.expo.dev/versions/latest/sdk/filesystem/#base64) can read its bytes:
-
-```ts
-import { File } from "expo-file-system";
-
-const base64 = await new File(localPngUri).base64();
-await previewRef.current?.exportPdf({
-  watermark: {
-    text: "",
-    imageSrc: `data:image/png;base64,${base64}`,
-    opacity: 0.2,
-  },
-});
-```
-
-`localPngUri` is the app-accessible URI of the PNG file.
-Use the actual image MIME type for JPEG, SVG or other supported image content.
-For a bundled asset, first resolve it to a readable local URI using the app's asset loader.
-A remote URL is not required, and passing a raw path does not make Oriha embed the file.
-
-The former `watermark: true`, partial watermark objects without `text`, `plan`, and native render-input `mode` / `exportOptions` aliases are unsupported in the 0.3.0 contract.
-See the [breaking migration guide](rendering-only-0.3.md) for exact field and rebuild requirements.
+Oriha 0.4.0 has no watermark API.
+See the [0.4.0 migration guide](watermark-removal-0.4.md) for removed fields and native rebuild requirements.
 
 `OrihaProvider` owns one hidden offscreen measurement WebView shared by
 `OrihaPreview` instances, and also installs a root overlay host for package

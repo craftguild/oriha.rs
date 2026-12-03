@@ -105,13 +105,6 @@ pub(super) fn render_print_css(print: &PrintOptions) -> String {
     max-width: 100%;
   }}
 
-  .oriha-watermark {{
-    bottom: 8mm;
-    left: 50%;
-    position: fixed;
-    transform: translateX(-50%);
-  }}
-
   .oriha-callout .oriha-code-block {{
     max-width: 100%;
     overflow: visible;

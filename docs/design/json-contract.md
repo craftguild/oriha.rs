@@ -15,8 +15,8 @@ Removing/renaming fields, changing types or changing existing meanings is breaki
 Increment the affected schema/version and use a `BREAKING CHANGE:` commit footer, including for `PREPARED_MARKDOWN_LAYOUT_VERSION` and `render_stats_schema_version()`.
 Version 0.3.0 deliberately removes the former plan/policy contract without adapters or aliases; see the [migration guide](../guides/rendering-only-0.3.md).
 
-Native render/settings/prepared records, rendering options and watermark records reject unknown fields.
-The core render input, render options and watermark input also reject unknown fields.
+Native render/settings/prepared records and rendering options reject unknown fields.
+The core render input and render options also reject unknown fields.
 This prevents a removed field from being silently ignored as if the caller had supplied a supported current input.
 Ordinary supported defaults remain valid; adding a new field does not mean an older input consumer will accept it.
 Response consumers should inspect schema versions and diagnostics instead of assuming a previous record layout.

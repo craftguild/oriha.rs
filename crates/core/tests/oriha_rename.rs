@@ -51,7 +51,7 @@ fn prepared_html_export_advertises_the_renamed_option_contract() {
     ))
     .unwrap();
 
-    assert_eq!(prepared["version"], 2);
+    assert_eq!(prepared["version"], 3);
     assert_eq!(
         prepared["input"]["options"]["stripOrihaDataAttributes"],
         true

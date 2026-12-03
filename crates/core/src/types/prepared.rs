@@ -122,13 +122,13 @@ impl PreparedHtmlExport {
 }
 
 const fn prepared_markdown_layout_version() -> u32 {
-    3
+    4
 }
 
 const fn prepared_markdown_patch_version() -> u32 {
-    1
+    2
 }
 
 const fn prepared_html_export_version() -> u32 {
-    2
+    3
 }

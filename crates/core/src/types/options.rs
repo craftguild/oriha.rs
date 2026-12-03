@@ -133,21 +133,9 @@ pub struct PrintOptions {
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct WatermarkOptions {
-    pub text: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub image_src: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub opacity: Option<f32>,
-}
-
-#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RenderOptions {
     #[serde(default, skip_serializing_if = "CodeBlockOptions::is_default")]
     pub code_block: CodeBlockOptions,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub watermark: Option<WatermarkOptions>,
     #[serde(default)]
     pub source_attributes: bool,
     #[serde(default)]
@@ -234,7 +222,3 @@ pub struct Viewport {
     pub width: u32,
     pub scale: f32,
 }
-
-#[cfg(test)]
-#[path = "watermark_tests.rs"]
-mod watermark_tests;

@@ -43,7 +43,6 @@ pub(super) fn records() -> Vec<RecordSpec> {
                 field("renderingOptions", named("BridgeRenderingOptions"), false),
                 field("print", named("PrintOptions"), true),
                 field("renderMode", named("RenderMode"), false),
-                field("watermark", named("WatermarkOptions"), true),
                 field("sourceAttributes", primitive("boolean"), false),
                 field("tableOfContents", primitive("boolean"), false),
                 field("viewport", named("Viewport"), true),

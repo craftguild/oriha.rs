@@ -185,10 +185,6 @@ fn retained_features_diagrams_math_and_decorations_follow_the_contract() {
         math: true,
         ..Default::default()
     };
-    i.render_options.watermark = Some(WatermarkOptions {
-        text: "DOCUMENT ONLY".into(),
-        ..Default::default()
-    });
     let producer = OrihaEngine::default();
     let p = producer.parse(i);
     let receiver = OrihaEngine::default();
@@ -212,10 +208,8 @@ fn retained_features_diagrams_math_and_decorations_follow_the_contract() {
         .unwrap()
         .contains("&lt;div&gt;"));
     assert!(o.get("css").is_none());
-    assert!(!serde_json::to_string(&o).unwrap().contains("DOCUMENT ONLY"));
     let ordinary = producer.render_parsed(&p);
     assert!(ordinary.css.is_some());
-    assert!(ordinary.html.contains("DOCUMENT ONLY"));
     let disabled = value(derive_blocks(
         input("```mermaid\nflowchart TD\nA --> B\n```"),
         BlockOutputMode::Rendered,

@@ -23,7 +23,6 @@ import {
   buildPdfRenderInput,
   normalizePdfExportOptions,
   pdfPageDimensions,
-  resolvePdfWatermark,
 } from "../src/preview/orihaPreviewPdf.ts";
 import {
   buildPatchInjectionScript,
@@ -206,7 +205,6 @@ test("buildPdfRenderInput keeps source markdown and applies print options", () =
       },
       renderMode: "styledHtml",
       print: { margin: "1mm", pageSize: "A4 portrait" },
-      watermark: { text: "Existing" },
       sourceAttributes: false,
       tableOfContents: false,
     },
@@ -216,7 +214,6 @@ test("buildPdfRenderInput keeps source markdown and applies print options", () =
         shadows: false,
         fullTableData: true,
       },
-      watermark: false,
     },
     normalizedOptions,
   );
@@ -243,31 +240,6 @@ test("buildPdfRenderInput keeps source markdown and applies print options", () =
   assert.deepEqual(input.print, {
     margin: "20mm",
     pageSize: "Letter landscape",
-  });
-  assert.equal(input.watermark, undefined);
-});
-
-test("PDF watermark option normalization uses only caller content", () => {
-  assert.equal(resolvePdfWatermark(undefined, undefined), undefined);
-  assert.deepEqual(
-    resolvePdfWatermark(
-      { text: "Existing", opacity: 0.1 },
-      { text: "Requested", imageSrc: "data:image/png;base64,abc" },
-    ),
-    {
-      imageSrc: "data:image/png;base64,abc",
-      opacity: undefined,
-      text: "Requested",
-    },
-  );
-  assert.equal(
-    resolvePdfWatermark({ text: "Existing" }, false),
-    undefined,
-  );
-  assert.deepEqual(resolvePdfWatermark(undefined, { text: " " }), {
-    imageSrc: undefined,
-    opacity: undefined,
-    text: "",
   });
 });
 
@@ -541,11 +513,7 @@ test("shouldRecoverPreviewSourceAfterLoad reloads only stale sources with output
 });
 
 
-test("PDF watermark rejects implicit activation and partial legacy content", () => {
-  for (const old of [true, { opacity: 0.2 }, { text: "Reader", url: "https://example.com" }]) {
-    assert.throws(() => resolvePdfWatermark({text: "Base"}, old), TypeError);
-  }
-  const explicit = {text: "", imageSrc: "data:image/svg+xml,%3Csvg%3E%3C/svg%3E", opacity: 0.25};
-  assert.deepEqual(resolvePdfWatermark(undefined, explicit), explicit);
-  assert.deepEqual(resolvePdfWatermark(explicit, undefined), explicit);
+test("PDF options reject removed fields rather than ignoring them", () => {
+  assert.throws(() => normalizePdfExportOptions({ watermark: false }), /Unsupported PDF export option/);
+  assert.throws(() => normalizePdfExportOptions({ watermark: { text: "Reader copy" } }), /Unsupported PDF export option/);
 });

@@ -19,7 +19,6 @@ export function normalizeBridgeRenderInput(
     renderingOptions: normalizeBridgeRenderingOptions(input.renderingOptions),
     print: input.print,
     renderMode: input.renderMode ?? RenderMode.StyledHtml,
-    watermark: input.watermark,
     sourceAttributes:
       input.sourceAttributes ?? false,
     tableOfContents:

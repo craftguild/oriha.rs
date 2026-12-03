@@ -519,14 +519,6 @@
           "optional": false
         },
         {
-          "name": "watermark",
-          "typeRef": {
-            "kind": "named",
-            "name": "WatermarkOptions"
-          },
-          "optional": true
-        },
-        {
           "name": "sourceAttributes",
           "typeRef": {
             "kind": "primitive",
@@ -996,45 +988,8 @@
       ]
     },
     {
-      "name": "WatermarkOptions",
-      "fields": [
-        {
-          "name": "text",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": false
-        },
-        {
-          "name": "imageSrc",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "string"
-          },
-          "optional": true
-        },
-        {
-          "name": "opacity",
-          "typeRef": {
-            "kind": "primitive",
-            "name": "number"
-          },
-          "optional": true
-        }
-      ]
-    },
-    {
       "name": "RenderOptions",
       "fields": [
-        {
-          "name": "watermark",
-          "typeRef": {
-            "kind": "named",
-            "name": "WatermarkOptions"
-          },
-          "optional": true
-        },
         {
           "name": "sourceAttributes",
           "typeRef": {

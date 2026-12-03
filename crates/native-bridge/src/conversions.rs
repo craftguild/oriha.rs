@@ -19,26 +19,6 @@ impl AppearanceStyle {
     }
 }
 
-impl From<WatermarkOptions> for oriha_core::WatermarkOptions {
-    fn from(value: WatermarkOptions) -> Self {
-        Self {
-            text: value.text,
-            image_src: value.image_src,
-            opacity: value.opacity.and_then(normalized_opacity),
-        }
-    }
-}
-
-impl From<oriha_core::WatermarkOptions> for WatermarkOptions {
-    fn from(value: oriha_core::WatermarkOptions) -> Self {
-        Self {
-            text: value.text,
-            image_src: value.image_src,
-            opacity: value.opacity,
-        }
-    }
-}
-
 impl From<PrintOptions> for oriha_core::PrintOptions {
     fn from(value: PrintOptions) -> Self {
         Self {
@@ -292,10 +272,6 @@ impl From<SourceRange> for oriha_core::SourceRange {
 
 fn btree_to_hash<T>(value: BTreeMap<String, T>) -> HashMap<String, T> {
     value.into_iter().collect()
-}
-
-fn normalized_opacity(value: f32) -> Option<f32> {
-    value.is_finite().then_some(value.clamp(0.0, 1.0))
 }
 
 fn non_negative_f32(value: f32) -> Option<f32> {

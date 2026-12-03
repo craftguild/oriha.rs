@@ -137,7 +137,6 @@ export function useOrihaRenderSettings({
       ),
       print: undefined,
       renderMode: effectiveInput.mode,
-      watermark: undefined,
       sourceAttributes: false,
       tableOfContents: false,
       viewport: effectiveInput.viewport,

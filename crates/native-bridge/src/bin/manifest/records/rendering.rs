@@ -12,19 +12,9 @@ pub(super) fn records() -> Vec<RecordSpec> {
             ],
         ),
         record(
-            "WatermarkOptions",
-            &[],
-            vec![
-                field("text", primitive("string"), false),
-                field("imageSrc", primitive("string"), true),
-                field("opacity", primitive("number"), true),
-            ],
-        ),
-        record(
             "RenderOptions",
             &[],
             vec![
-                field("watermark", named("WatermarkOptions"), true),
                 field("sourceAttributes", primitive("boolean"), true),
                 field("tableOfContents", primitive("boolean"), true),
             ],

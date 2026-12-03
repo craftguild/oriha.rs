@@ -345,7 +345,7 @@ The default built-in path must produce equivalent visible content when its
 non-null root fragments and generated footnotes are placed in document order.
 Compare it with the semantic document body's output, excluding the ordinary
 outer article wrapper and explicitly document-only decorations. Block mode does
-not emit document watermarks or document-level layout wrappers.
+not emit document-level layout wrappers.
 
 ## Production v1 Delivery Scope
 

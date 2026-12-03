@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+Remove the watermark API, CLI flags, HTML/CSS generation and generated native/TypeScript types.
+Removed render/PDF fields are rejected instead of ignored.
+Prepared record versions change; re-prepare from Markdown and rebuild native apps with the matching 0.4.0 package.
+See the [migration guide](https://github.com/craftguild/oriha.rs/blob/main/docs/guides/watermark-removal-0.4.md).
+
 ## 0.3.0
 
 This release removes `Plan`, plan-based limits, implicit application watermarks and public telemetry delivery APIs/services.

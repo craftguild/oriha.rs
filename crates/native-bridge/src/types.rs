@@ -18,7 +18,6 @@ pub struct RenderInput {
     pub rendering_options: RenderingOptions,
     pub print: Option<PrintOptions>,
     pub render_mode: RenderMode,
-    pub watermark: Option<WatermarkOptions>,
     pub source_attributes: bool,
     pub table_of_contents: bool,
     pub viewport: Option<Viewport>,
@@ -53,7 +52,6 @@ impl Default for RenderInput {
             rendering_options: RenderingOptions::default(),
             print: None,
             render_mode: RenderMode::StyledHtml,
-            watermark: None,
             source_attributes: false,
             table_of_contents: false,
             viewport: None,
@@ -167,20 +165,11 @@ impl From<BridgeSettingsInput> for RenderInput {
             rendering_options: value.rendering_options,
             print: None,
             render_mode: value.mode,
-            watermark: None,
             source_attributes: false,
             table_of_contents: false,
             viewport: value.viewport,
         }
     }
-}
-
-#[derive(Clone, Debug, Default, Deserialize, Serialize, uniffi::Record)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct WatermarkOptions {
-    pub text: String,
-    pub image_src: Option<String>,
-    pub opacity: Option<f32>,
 }
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize, uniffi::Record)]

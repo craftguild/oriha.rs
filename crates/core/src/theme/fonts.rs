@@ -48,10 +48,6 @@ pub(super) fn insert_font_size_variables(
         "--oriha-font-size-small".to_string(),
         format!("calc(var(--oriha-font-size-body) * {CODE_LABEL_FONT_SIZE_RATIO})"),
     );
-    vars.insert(
-        "--oriha-font-size-watermark".to_string(),
-        format!("calc(var(--oriha-font-size-body) * {WATERMARK_FONT_SIZE_RATIO})"),
-    );
 }
 
 pub(super) fn format_css_px(value: f32) -> String {

@@ -124,17 +124,6 @@ pub(super) fn css_variables_from_tokens(tokens: &ThemeTokens) -> BTreeMap<String
         "--oriha-task-checkbox-check",
         &tokens.task.checkbox_check,
     );
-    insert_var(&mut vars, "--oriha-watermark-text", &tokens.watermark.text);
-    insert_var(
-        &mut vars,
-        "--oriha-watermark-opacity",
-        &tokens.watermark.opacity,
-    );
-    insert_var(
-        &mut vars,
-        "--oriha-watermark-qr-opacity",
-        &tokens.watermark.qr_opacity,
-    );
     insert_var(
         &mut vars,
         "--oriha-content-padding",

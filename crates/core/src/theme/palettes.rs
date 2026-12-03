@@ -209,21 +209,6 @@ pub(super) fn task_tokens(variant: ThemeVariant) -> TaskTokens {
     }
 }
 
-pub(super) fn watermark_tokens(variant: ThemeVariant) -> WatermarkTokens {
-    match variant {
-        ThemeVariant::Light => WatermarkTokens {
-            text: "#656d76".to_string(),
-            opacity: "0.45".to_string(),
-            qr_opacity: "0.55".to_string(),
-        },
-        ThemeVariant::Dark => WatermarkTokens {
-            text: "#8b949e".to_string(),
-            opacity: "0.5".to_string(),
-            qr_opacity: "0.6".to_string(),
-        },
-    }
-}
-
 pub(super) fn layout_tokens(style: ThemeStyle) -> LayoutTokens {
     match style {
         ThemeStyle::Rich => LayoutTokens {

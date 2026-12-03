@@ -158,41 +158,10 @@
 }}
 
 .oriha-inline-image,
-.oriha-document img:not(.oriha-watermark__image):not(.oriha-image__img):not(.oriha-inline-image) {{
+.oriha-document img:not(.oriha-image__img):not(.oriha-inline-image) {{
   border-radius: var(--oriha-table-radius);
   box-shadow: var(--oriha-table-shadow);
   height: auto;
   max-width: 100%;
   vertical-align: middle;
 }}
-
-.oriha-watermark {{
-  align-items: center;
-  bottom: 16px;
-  color: var(--oriha-watermark-text);
-  display: flex;
-  flex-direction: column;
-  font-size: var(--oriha-font-size-watermark);
-  gap: 4px;
-  left: 50%;
-  line-height: 1.2;
-  opacity: var(--oriha-watermark-opacity);
-  pointer-events: none;
-  position: fixed;
-  text-align: center;
-  transform: translateX(-50%);
-  z-index: 1;
-}}
-
-.oriha-watermark__image {{
-  display: block;
-  height: 44px;
-  opacity: var(--oriha-watermark-qr-opacity);
-  width: 44px;
-}}
-
-.oriha-watermark__text {{
-  display: block;
-  white-space: nowrap;
-}}
-

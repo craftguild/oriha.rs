@@ -19,9 +19,9 @@ pub use render::{
 pub use settings::{resolve_render_settings, resolve_render_settings_json};
 pub use types::*;
 
-pub(crate) const PREPARED_MARKDOWN_LAYOUT_VERSION: u32 = 3;
-pub(crate) const PREPARED_MARKDOWN_PATCH_VERSION: u32 = 2;
-pub(crate) const PREPARED_HTML_EXPORT_VERSION: u32 = 3;
+pub(crate) const PREPARED_MARKDOWN_LAYOUT_VERSION: u32 = 4;
+pub(crate) const PREPARED_MARKDOWN_PATCH_VERSION: u32 = 3;
+pub(crate) const PREPARED_HTML_EXPORT_VERSION: u32 = 4;
 
 #[cfg(test)]
 mod tests;

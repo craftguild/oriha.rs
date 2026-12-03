@@ -49,5 +49,5 @@ pub use types::{
     RenderStatsBucket, RenderStatsKindCatalog, RenderedBlock, Severity, SourceRange,
     TableBorderStyle, TextMeasurementBatch, TextMeasurementRect, TextMeasurementRequest,
     TextMeasurementResult, TextMeasurementResults, TextMeasurementRun, TextMeasurementRunResult,
-    TextMeasurementStyle, UnsupportedKind, Viewport, WatermarkOptions,
+    TextMeasurementStyle, UnsupportedKind, Viewport,
 };

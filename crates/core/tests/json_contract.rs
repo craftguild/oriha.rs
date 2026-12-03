@@ -619,6 +619,7 @@ fn json_rejects_removed_bridge_policy_and_nested_watermark_fields() {
     for input in [
         serde_json::json!({"markdown": "# Current", "plan": "premium"}),
         serde_json::json!({"markdown": "# Current", "renderOptions": {"watermark": true}}),
+        serde_json::json!({"markdown": "# Current", "renderOptions": {"watermark": {"text": "Reader copy"}}}),
         serde_json::json!({"markdown": "# Current", "renderOptions": {"watermark": {"text": "x", "enabled": true}}}),
     ] {
         let output: serde_json::Value =

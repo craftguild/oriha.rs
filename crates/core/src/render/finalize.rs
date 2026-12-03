@@ -80,19 +80,17 @@ pub(super) fn finalize_output(
         )
     });
 
-    let body = render_body_with_options(body, input);
     let theme = resolve_theme(&context.appearance);
 
     let html = if wrap_output {
-        render_wrapper("oriha-document", &theme.name, &state.attrs, &body)
+        render_wrapper("oriha-document", &theme.name, &state.attrs, body)
     } else {
-        body
+        body.to_string()
     };
 
     let css = match input.mode {
         RenderMode::StyledHtml => Some(render_css_with_options(
             &theme,
-            input,
             context.code_block,
             has_bundled_math_font_asset(state),
         )),
@@ -121,7 +119,6 @@ pub(super) fn finalized_stats(state: &RenderState) -> RenderStats {
 
 pub(super) fn render_css_with_options(
     theme: &crate::theme::ResolvedTheme,
-    input: &RenderInput,
     code_block: crate::CodeBlockOptions,
     include_math_font_face: bool,
 ) -> String {
@@ -140,55 +137,7 @@ pub(super) fn render_css_with_options(
     if !code_block.show_language && code_block.show_copy_button {
         css.push_str("\n.oriha-code-block-header { justify-content: flex-end; }\n");
     }
-    if let Some(opacity) = input
-        .render_options
-        .watermark
-        .as_ref()
-        .and_then(|watermark| watermark.opacity)
-    {
-        css.push_str("\n:root {\n  --oriha-watermark-opacity: ");
-        css.push_str(&format_css_opacity(opacity));
-        css.push_str(";\n}\n");
-    }
     css
-}
-
-pub(super) fn format_css_opacity(value: f32) -> String {
-    let value = if value.is_finite() {
-        value.clamp(0.0, 1.0)
-    } else {
-        1.0
-    };
-    if value == 0.0 || value == 1.0 {
-        format!("{value:.0}")
-    } else {
-        let formatted = format!("{value:.3}");
-        formatted
-            .trim_end_matches('0')
-            .trim_end_matches('.')
-            .to_string()
-    }
-}
-
-pub(super) fn render_body_with_options(body: &str, input: &RenderInput) -> String {
-    let Some(watermark) = input.render_options.watermark.as_ref() else {
-        return body.to_string();
-    };
-    let image_src_len = watermark.image_src.as_ref().map_or(0, String::len);
-    let mut rendered =
-        String::with_capacity(body.len() + watermark.text.len() + image_src_len + 96);
-    rendered.push_str(body);
-    rendered.push_str(r#"<div class="oriha-watermark" aria-hidden="true">"#);
-    if let Some(image_src) = watermark.image_src.as_deref() {
-        rendered.push_str(r#"<img src=""#);
-        rendered.push_str(&escape_attr(image_src));
-        rendered.push_str(r#"" alt="" class="oriha-watermark__image" />"#);
-    }
-    rendered.push_str(r#"<span class="oriha-watermark__text">"#);
-    rendered.push_str(&escape_text(&watermark.text));
-    rendered.push_str("</span>");
-    rendered.push_str("</div>");
-    rendered
 }
 
 pub(super) fn truncate_utf8_boundary(value: &mut String, max_bytes: usize) {

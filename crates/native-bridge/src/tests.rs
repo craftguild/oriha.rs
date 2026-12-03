@@ -262,34 +262,6 @@ fn print_export_without_explicit_watermark_stays_unwatermarked() {
 }
 
 #[test]
-fn print_export_preserves_explicit_watermark() {
-    let output = render_input(RenderInput {
-        markdown: "# Branded PDF\n".to_string(),
-
-        print: Some(PrintOptions {
-            page_size: Some("A4".to_string()),
-            margin: Some("12mm".to_string()),
-        }),
-        watermark: Some(WatermarkOptions {
-            text: "Team Preview <internal>".to_string(),
-            image_src: Some("https://example.com/watermark.png?draft=1&size=small".to_string()),
-            opacity: Some(0.42),
-        }),
-        ..RenderInput::default()
-    });
-
-    assert!(output.html.contains(r#"class="oriha-watermark""#));
-    assert!(output.html.contains("Team Preview &lt;internal&gt;"));
-    assert!(output
-        .html
-        .contains(r#"src="https://example.com/watermark.png?draft=1&amp;size=small""#));
-    assert!(output
-        .css
-        .unwrap_or_default()
-        .contains("--oriha-watermark-opacity: 0.42;"));
-}
-
-#[test]
 fn typed_bridge_round_trips_prepared_layout_and_render_output() {
     let prepared = prepare_markdown_layout(RenderInput {
         markdown: "```plantuml\n@startuml\nAlice -> Bob: 日本語 mixed label\n@enduml\n```\n"
@@ -651,22 +623,11 @@ fn json_render_and_settings_reject_removed_inputs() {
 }
 
 #[test]
-fn json_watermark_requires_explicit_content_and_rejects_old_switch() {
-    for watermark in [
-        serde_json::json!(true),
-        serde_json::json!({"opacity": 0.2}),
-        serde_json::json!({"text": "x", "enabled": true}),
-    ] {
-        let input = serde_json::json!({"markdown": "# Current", "watermark": watermark});
-        let prepared: serde_json::Value =
-            serde_json::from_str(&prepare_markdown_layout_json(input.to_string())).unwrap();
-        assert_eq!(prepared["diagnostics"][0]["code"], "input.invalid_json");
-    }
-    let input = serde_json::json!({"markdown": "# Current", "watermark": {"text": "", "imageSrc": "data:image/png;base64,AA==", "opacity": 0.2}});
+fn json_rejects_removed_watermark_content() {
+    let input = serde_json::json!({"markdown": "# Current", "watermark": {"text": "Reader copy"}});
     let prepared: serde_json::Value =
         serde_json::from_str(&prepare_markdown_layout_json(input.to_string())).unwrap();
-    assert_eq!(prepared["diagnostics"], serde_json::json!([]));
-    assert_eq!(prepared["input"]["watermark"]["text"], "");
+    assert_eq!(prepared["diagnostics"][0]["code"], "input.invalid_json");
 }
 
 #[test]

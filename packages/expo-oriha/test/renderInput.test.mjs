@@ -17,7 +17,7 @@ execFileSync(process.execPath, [join(packageRoot, "node_modules/typescript/bin/t
 const { normalizeBridgeRenderInput } = createRequire(import.meta.url)(join(output, "src/bridge/renderInput.js"));
 
 test("render drafts reject removed plan and legacy option containers", () => {
-  for (const removed of [{ plan: "free" }, { plan: "premium" }, { mode: "styledHtml" },
+  for (const removed of [{ watermark: { text: "Reader copy" } }, { plan: "free" }, { plan: "premium" }, { mode: "styledHtml" },
     { exportOptions: { watermark: { text: "old" } } }, { renderingOptions: { plan: "premium" } }]) {
     assert.throws(() => normalizeBridgeRenderInput({ markdown: "# Current", ...removed }), /Unsupported render input field/);
   }
@@ -26,10 +26,9 @@ test("render drafts reject removed plan and legacy option containers", () => {
 test("current defaults and explicit rendering options remain available", () => {
   const input = normalizeBridgeRenderInput({ markdown: "# Current", renderMode: "semanticHtml",
     renderingOptions: { syntaxTheme: "tokyo-night", bodyFont: "custom", customBodyFont: { family: "Reader Font", fallbacks: ["serif"] } },
-    watermark: { text: "Reader copy", opacity: 0.2 }, print: { pageSize: "A4" } });
+    print: { pageSize: "A4" } });
   assert.equal(input.renderMode, "semanticHtml");
   assert.equal(input.renderingOptions.syntaxTheme, "tokyo-night");
   assert.equal(input.renderingOptions.customBodyFont.family, "Reader Font");
-  assert.deepEqual(input.watermark, { text: "Reader copy", opacity: 0.2 });
-  assert.equal(normalizeBridgeRenderInput({markdown: "# Current"}).watermark, undefined);
+  assert.deepEqual(input.print, { pageSize: "A4" });
 });

@@ -31,7 +31,6 @@ export type BridgeRenderInput = {
   renderingOptions: BridgeRenderingOptions;
   print?: PrintOptions;
   renderMode: RenderMode;
-  watermark?: WatermarkOptions;
   sourceAttributes: boolean;
   tableOfContents: boolean;
   viewport?: Viewport;
@@ -108,14 +107,7 @@ export type PrintOptions = {
   margin?: string;
 };
 
-export type WatermarkOptions = {
-  text: string;
-  imageSrc?: string;
-  opacity?: number;
-};
-
 export type RenderOptions = {
-  watermark?: WatermarkOptions;
   sourceAttributes?: boolean;
   tableOfContents?: boolean;
 };
